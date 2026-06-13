@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感官複眼：重構地球的棲息光譜 XR 生態影展</title>
+    <style>
+        /* 基礎設定與生物發光（Bioluminescence）科技風主題 */
+        :root {
+            --bg-color: #050811;
+            --card-bg: #0d1527;
+            --text-color: #e2e8f0;
+            --accent-green: #39ff14; /* 螢光綠 */
+            --accent-blue: #00d2ff;  /* 深海藍 */
+            --accent-purple: #9d4edd;/* 電子紫 */
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Microsoft JhengHei', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+        }
+
+        /* 導覽列 */
+        header {
+            background: linear-gradient(135deg, var(--bg-color), #121c33);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(0, 210, 255, 0.2);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-green), var(--accent-blue));
+        }
+
+        header h1 {
+            color: #fff;
+            margin: 0;
+            font-size: 2.8rem;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+        }
+
+        header p {
+            color: #a0aec0;
+            margin: 15px 0 0;
+            font-size: 1.3rem;
+        }
+
+        /* 內容區塊 */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 50px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 頂部選項列 */
+
+        .special-menu-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        /* ==========================================
+           🚀 太空劇場：獨立穹頂全域地圖特展艙 CSS
+           ========================================== */
+        /* ==========================================
+           🚀 太空劇場：B2 核心視聽室斜角正方形樣式
+           ========================================== */
+        
+        /* 建立一個外層水平垂直居中的基底 */
+        .b2-theater-layout-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 還原 B2 截圖中央那個帶有四個斜角的正方形視聽室外型 */
+        .b2-theater-box-shape {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            background: rgba(255, 110, 0, 0.04); /* 呼應截圖中的橘色調 */
+            border: 2px solid #ff6e00;          /* 橘色科技發光框 */
+            box-shadow: 0 0 25px rgba(255, 110, 0, 0.15), inset 0 0 20px rgba(255, 110, 0, 0.1);
+            
+            /* 關鍵：利用 clip-path 裁掉四個角落，切出跟你上傳圖片一模一樣的八角形視聽室結構 */
+            clip-path: polygon(15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%, 0% 15%);
+        }
+
+        /* 標示截圖下方的入口小箭頭 */
+        .b2-entrance-arrow {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #ff9e59;
+            letter-spacing: 1px;
+            animation: pulse-arrow 2s infinite;
+        }
+
+        @keyframes pulse-arrow {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        /* 📍 展位 M 精準絕對居中在 B2 視聽室正中央 */
+        .spot-space-m {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* 完美置中 */
+        }
+
+        /* 太空劇場專屬按鈕的高亮發光色切換（橘色電子風） */
+        .map-tab-btn.menu-option-btn-space {
+            border-color: rgba(255, 110, 0, 0.4);
+        }
+        .map-tab-btn.menu-option-btn-space:hover, .map-tab-btn.menu-option-btn-space.active {
+            border-color: #ff6e00;
+            background: linear-gradient(90deg, rgba(5, 8, 17, 0.4), rgba(255, 110, 0, 0.15));
+            box-shadow: 0 0 25px rgba(255, 110, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* 讓 M 點懸停時發出漂亮的橘色光芒 */
+        #map-shape-space .spot-space-m:hover, #map-shape-space .spot-space-m.highlight {
+            background: rgba(255, 110, 0, 0.25) !important;
+            border-color: #ff6e00 !important;
+            box-shadow: 0 0 20px #ff6e00, inset 0 0 8px #ff6e00 !important;
+        }
+
+        /* 模擬太空劇場巨大的圓形球幕結構 */
+        .space-dome-bg {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, #020b1e 0%, #050d1a 70%, #01040a 100%);
+            border: 2px solid rgba(0, 210, 255, 0.4); /* 科技藍綠邊框 */
+            border-radius: 50%; /* 正圓形劇場 */
+            box-shadow: inset 0 0 40px rgba(0, 210, 255, 0.2), 0 0 20px rgba(0, 210, 255, 0.1);
+            overflow: hidden;
+        }
+
+        /* 太空劇場中心巨幕核心提示文字 */
+        .space-theater-dome-core {
+            position: absolute;
+            top: 46%; left: 18%;
+            font-size: 0.85rem; font-weight: bold;
+            color: rgba(0, 210, 255, 0.85);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* 穹頂同心圓裝飾線 */
+        .space-radar-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            border: 1px dashed rgba(0, 210, 255, 0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .space-radar-ring.ring-1 { width: 50%; height: 50%; }
+        .space-radar-ring.ring-2 { width: 80%; height: 80%; }
+
+        /* 📍 太空劇場（M, N, O）圓點的精確坐標定位 */
+        .spot-space-m { top: 38%; left: 68%; }  /* 🌟 正核心特選觀影舞台 */
+        .spot-space-n { top: 16%; left: 35%; }  /* 上側票務閘口 */
+        .spot-space-o { top: 74%; left: 45%; }  /* 下側進場星光隧道 */
+
+        /* 專屬按鈕顏色：太空劇場分頁按鈕 */
+        .map-tab-btn.menu-option-btn-space.active {
+            background: rgba(0, 210, 255, 0.2) !important;
+            border-color: #00d2ff !important;
+            color: #00d2ff !important;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        /* 太空劇場專屬圓點滑鼠懸停發光效果 */
+        #map-shape-space .map-room:hover, #map-shape-space .map-room.highlight {
+            background: rgba(0, 210, 255, 0.25) !important;
+            border-color: #00d2ff !important;
+            box-shadow: 0 0 20px #00d2ff, inset 0 0 8px #00d2ff !important;
+        }
+        /* ==========================================
+           🍄 地之脈：2F 芸芸眾生與臺灣生態特展艙 CSS
+           ========================================== */
+
+        /* 還原真實地圖右半邊，上方平直、右側半圓形向外突出的建築形狀 */
+        .earth-zone-polygon-bg {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            background: rgba(15, 7, 28, 0.6);
+            border: 2px solid rgba(157, 78, 221, 0.4); /* 電子紫邊框 */
+            box-shadow: inset 0 0 30px rgba(157, 78, 221, 0.15);
+            /* 透過圓角不對稱裁切，完美重現平面圖右側「芸芸眾生區」向外擴展的半圓弧度 */
+            border-top-right-radius: 120px;
+            border-bottom-right-radius: 180px;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* 大地有機循環同心裝飾線 */
+        .earth-organic-track {
+            position: absolute;
+            top: 20%; left: -10%; width: 90%; height: 90%;
+            border: 1px dashed rgba(157, 78, 221, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* 展區核心文字標籤 */
+        .earth-core-label {
+            position: absolute;
+            top: 25%;
+            left: 12%;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgba(196, 181, 253, 0.8);
+            text-shadow: 0 0 8px rgba(157, 78, 221, 0.6);
+            pointer-events: none;
+        }
+
+        /* 📍 四個展位（I, J, K, L）在右側展區內的精確坐標定位 */
+        .spot-earth-i { top: 12%; left: 35%; }  /* 芸芸眾生上方 - 菌絲網路 */
+        .spot-earth-j { top: 42%; left: 22%; }  /* 內側中腹 - 變形記 */
+        .spot-earth-k { top: 45%; left: 74%; }  /* 右側外凸半圓核心區 - 玄奘石虎 */
+        .spot-earth-l { top: 76%; left: 45%; }  /* 右下方臺灣生態區 - 日本森林 */
+
+        /* 地之脈專屬：滑鼠懸停在圓點上時發出電子紫/發光藍強光 */
+        #map-shape-earth .map-room:hover, #map-shape-earth .map-room.highlight {
+            background: rgba(157, 78, 221, 0.2) !important;
+            border-color: #c4b5fd !important;
+            box-shadow: 0 0 20px #9d4edd, inset 0 0 8px #9d4edd !important;
+        }
+
+        /* ==========================================
+           🦅 天之眼：2F 生命征服天空不規則幾何地圖樣式
+           ========================================== */
+        .map-wrapper-layer {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 還原截圖中的不規則斜角幾何艙體外觀 */
+        .flight-zone-polygon-bg {
+            position: relative;
+            width: 90%;
+            height: 85%;
+            background: rgba(3, 9, 22, 0.6);
+            border: 2px solid rgba(57, 255, 14, 0.3); /* 螢光綠外框 */
+            box-shadow: inset 0 0 30px rgba(57, 255, 14, 0.1);
+            /* 使用 clip-path 裁切出科博館地圖中左高右低、帶有斜角的特色形狀 */
+            clip-path: polygon(0% 15%, 75% 0%, 100% 25%, 100% 85%, 25% 100%, 0% 80%);
+            overflow: hidden;
+        }
+
+        /* 幾何裝飾線 */
+        .flight-grid-line {
+            position: absolute;
+            background: rgba(57, 255, 14, 0.1);
+        }
+        .flight-grid-line.line-h { width: 100%; height: 1px; top: 50%; left: 0; }
+        .flight-grid-line.line-v { width: 1px; height: 100%; left: 45%; top: 0; }
+
+        /* 展區核心文字標籤 */
+        .flight-core-label {
+            position: absolute;
+            top: 45%;
+            left: 8%;
+            font-size: 1rem;
+            font-weight: bold;
+            color: rgba(57, 255, 14, 0.8);
+            text-shadow: 0 0 8px rgba(57, 255, 14, 0.5);
+            transform: rotate(-5deg);
+            pointer-events: none;
+        }
+
+        /* 📍 天之眼展位（A, B, C, D）在不規則幾何艙內的精確位置擺放 */
+        .spot-sky-a { top: 18%; left: 40%; }  /* 上方斜邊旁 */
+        .spot-sky-b { top: 32%; left: 75%; }  /* 右側突出頂點 */
+        .spot-sky-c { top: 70%; left: 65%; }  /* 右下斜邊 */
+        .spot-sky-d { top: 65%; left: 28%; }  /* 左下腹地 */
+
+        /* 天之眼專屬：滑鼠懸停在圓點上時發出極具科技感的「螢光綠」強光 */
+        .spot-sky-a:hover, .spot-sky-b:hover, .spot-sky-c:hover, .spot-sky-d:hover,
+        .spot-sky-a.highlight, .spot-sky-b.highlight, .spot-sky-c.highlight, .spot-sky-d.highlight {
+            background: rgba(57, 255, 14, 0.2) !important;
+            border-color: #39ff14 !important;
+            box-shadow: 0 0 20px #39ff14, inset 0 0 8px #39ff14 !important;
+        }
+
+                /* ==========================================
+        🌿 水之息：科博館植物園互動地圖專用 CSS
+        ========================================== */
+
+        /* ==========================================
+        🌿 水之息與天之眼：隔離優化型地圖外觀 CSS
+        ========================================== */
+
+        /* 左右分欄排版 */
+        .map-container-box {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        /* 地圖黑盒子外框 */
+        .vector-map-frame {
+            background: #03060c;
+            border: 2px dashed rgba(0, 210, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            height: 420px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+            box-sizing: border-box; /* 確保內襯不會撐破外框 */
+        }
+
+        /* 確保兩張地圖切換層都是獨立、絕對居中的容器 */
+        .map-wrapper-layer {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 🐋 【水之息】模擬科博館植物園溫室的「圓形玻璃建築結構」 */
+        .greenhouse-circle-bg {
+            width: 360px;
+            height: 360px;
+            border: 2px solid rgba(0, 210, 255, 0.2);
+            border-radius: 50%;
+            position: relative;
+            background: radial-gradient(circle, #091224 0%, #03060c 100%);
+            /* 🌟 最重要修復：強制清除天之眼不規則裁切對它的干擾 */
+            clip-path: none !important; 
+        }
+
+        /* 🦅 【天之眼】還原不規則斜角幾何艙體外觀 */
+        .flight-zone-polygon-bg {
+            position: relative;
+            width: 360px; /* 寬高與水之息保持完美 1:1，切換時才不會位移 */
+            height: 360px;
+            background: rgba(3, 9, 22, 0.6);
+            border: 2px solid rgba(57, 255, 14, 0.3); /* 螢光綠外框 */
+            box-shadow: inset 0 0 30px rgba(57, 255, 14, 0.1);
+            /* 使用 clip-path 裁切出科博館地圖中左高右低、帶有斜角的特色形狀 */
+            clip-path: polygon(0% 15%, 75% 0%, 100% 25%, 100% 85%, 25% 100%, 0% 80%) !important;
+            overflow: hidden;
+        }
+
+        /* 溫室中央水池 */
+        .greenhouse-pond {
+            position: absolute;
+            top: 35%; left: 35%; width: 30%; height: 30%;
+            background: rgba(0, 85, 255, 0.15);
+            border: 1px dashed rgba(0, 210, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #00d2ff;
+        }
+
+        /* 溫室環形步道裝飾線 */
+        .greenhouse-track {
+            position: absolute;
+            top: 15%; left: 15%; width: 70%; height: 70%;
+            border: 1px dashed rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* 幾何裝飾線 */
+        .flight-grid-line {
+            position: absolute;
+            background: rgba(57, 255, 14, 0.1);
+        }
+        .flight-grid-line.line-h { width: 100%; height: 1px; top: 50%; left: 0; }
+        .flight-grid-line.line-v { width: 1px; height: 100%; left: 45%; top: 0; }
+
+        /* 展區核心文字標籤 */
+        .flight-core-label {
+            position: absolute;
+            top: 45%;
+            left: 5%;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgba(57, 255, 14, 0.8);
+            text-shadow: 0 0 8px rgba(57, 255, 14, 0.5);
+            transform: rotate(-5deg);
+            pointer-events: none;
+        }
+
+        /* 展位圓點共通基礎樣式 */
+        .map-room {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(13, 21, 39, 0.9);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+            box-sizing: border-box;
+        }
+        .spot-tag {
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* 📍 四個展位在【水之息】植物園圓形溫室裡的精確坐標定位 */
+        .spot-water-a { top: 10%; left: 45%; }  /* 北側入口 */
+        .spot-water-b { top: 45%; left: 78%; }  /* 東側水池邊 */
+        .spot-water-c { top: 75%; left: 45%; }  /* 南側環形步道 */
+        .spot-water-d { top: 45%; left: 12%; }  /* 西側雨林區 */
+
+        /* 📍 四個展位在【天之眼】不規則幾何艙內的精確位置擺放 */
+        .spot-sky-a { top: 12%; left: 42%; }   /* 上方斜邊旁 */
+        .spot-sky-b { top: 32%; left: 76%; }   /* 右側突出頂點 */
+        .spot-sky-c { top: 72%; left: 62%; }   /* 右下斜邊 */
+        .spot-sky-d { top: 62%; left: 22%; }   /* 左下腹地 */
+
+        /* 水之息：滑鼠懸停與高亮發螢光綠/藍 */
+        #map-shape-water .map-room:hover, #map-shape-water .map-room.highlight {
+            background: rgba(0, 210, 255, 0.2);
+            border-color: #39ff14;
+            box-shadow: 0 0 18px #39ff14;
+        }
+
+        /* 天之眼：滑鼠懸停與高亮發綠光 */
+        #map-shape-sky .map-room:hover, #map-shape-sky .map-room.highlight {
+            background: rgba(57, 255, 14, 0.2) !important;
+            border-color: #39ff14 !important;
+            box-shadow: 0 0 20px #39ff14, inset 0 0 8px #39ff14 !important;
+        }
+
+        /* 展位 B（朱比特與瑪爾斯）核心推薦位的橘色特殊發光 */
+        .map-room.featured {
+            border-color: #ff6e00 !important;
+        }
+        .map-room.featured:hover, .map-room.featured.highlight {
+            background: rgba(255, 110, 0, 0.2) !important;
+            box-shadow: 0 0 18px #ff6e00 !important;
+        }
+
+        /* 📍 四個展位在植物園圓形溫室裡的精確坐標定位 */
+        .spot-a { top: 10%; left: 45%; }  /* 北側入口 */
+        .spot-b { top: 45%; left: 78%; }  /* 東側水池邊 */
+        .spot-c { top: 75%; left: 45%; }  /* 南側環形步道 */
+        .spot-d { top: 45%; left: 12%; }  /* 西側雨林區 */
+
+        /* 右側資訊面板 */
+        .map-info-panel {
+            background: rgba(5, 8, 17, 0.5);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 420px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+        .map-info-item {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid transparent;
+            background: rgba(255, 255, 255, 0.01);
+            transition: all 0.2s ease;
+        }
+
+        .map-info-item {
+            transition: transform 0.2s ease, background-color 0.2s ease, border-left-color 0.2s ease;
+        }
+        .map-info-item:hover {
+            transform: translateX(4px);
+            background: rgba(0, 210, 255, 0.04);
+            border-left-color: var(--accent-blue);
+        }
+        .map-info-item.highlight-orange:hover {
+            background: rgba(255, 110, 0, 0.05);
+            border-left-color: #ff6e00;
+        }
+
+        .map-info-item h4 { margin: 0; font-size: 0.8rem; letter-spacing: 1px; }
+        .map-info-item.active {
+            background: rgba(0, 210, 255, 0.06);
+            border-left-color: #39ff14;
+        }
+        .map-info-item.highlight-orange { border-left-color: rgba(255, 110, 0, 0.4); }
+        .map-info-item.highlight-orange.active {
+            background: rgba(255, 110, 0, 0.08);
+            border-left-color: #ff6e00;
+        }
+
+        /* 響應式排版 */
+        @media (max-width: 768px) {
+            .map-container-box { grid-template-columns: 1fr; }
+            .vector-map-frame, .map-info-panel { height: 380px; }
+            .greenhouse-circle-bg { width: 300px; height: 300px; }
+            .spot-a { top: 8%; left: 43%; }
+            .spot-b { top: 43%; left: 75%; }
+            .spot-c { top: 75%; left: 43%; }
+            .spot-d { top: 43%; left: 8%; }
+        }
+
+        /* 隱藏 Chrome 預設的 details 醜醜小三角箭頭 */
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        /* 當 details 是打開的狀態時，讓右側箭頭轉向 */
+        details[open] .toggle-icon {
+            transform: rotate(180deg);
+            color: var(--accent-green) !important; /* 打開時順便變綠色高亮 */
+        }
+        
+        summary .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* 🗺️ 地圖分頁按鈕：還原首頁高階發光邊框質感 */
+        .map-tab-btn {
+            flex: 1;
+            background: #0d1527; /* 深色底 */
+            padding: 15px 20px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-sizing: border-box;
+            border: 2px solid transparent;
+        }
+
+        /* 天之眼按鈕：藍綠色發光線條 */
+        .menu-option-btn-sky {
+            border-color: rgba(0, 210, 255, 0.4);
+        }
+        .menu-option-btn-sky:hover, .menu-option-btn-sky.active {
+            border-color: var(--accent-green);
+            background: linear-gradient(90deg, rgba(0, 210, 255, 0.1), rgba(57, 255, 20, 0.15));
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* 水之息按鈕：深海藍發光線條 */
+        .menu-option-btn-water {
+            border-color: rgba(0, 210, 255, 0.4);
+        }
+        .menu-option-btn-water:hover, .menu-option-btn-water.active {
+            border-color: var(--accent-blue);
+            background: linear-gradient(90deg, rgba(5, 8, 17, 0.4), rgba(0, 210, 255, 0.2));
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* 地之脈按鈕：電子紫發光線條 */
+        .menu-option-btn-earth {
+            border-color: rgba(0, 210, 255, 0.4);
+        }
+        .menu-option-btn-earth:hover, .menu-option-btn-earth.active {
+            border-color: var(--accent-purple);
+            background: linear-gradient(90deg, rgba(5, 8, 17, 0.4), rgba(157, 78, 221, 0.2));
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.3);
+            transform: translateY(-2px);
+        }
+
+
+        /* 交通資訊專用樣式 */
+        .traffic-sub-title {
+            color: var(--accent-green) !important;
+            font-size: 1.15rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .traffic-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+        .traffic-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+        .traffic-list li::before {
+            content: '•';
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        /* 🗺️ 交通地圖與分類標籤專用樣式 */
+        .traffic-map-section {
+            margin-top: 25px;
+            background: rgba(5, 8, 17, 0.6);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* 分類標籤按鈕列 */
+        .traffic-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        /* 個別按鈕激活時的主題發光色（完美匹配科博館截圖樣式） */
+        .filter-btn.active[data-target="all"] { background: #008080; border-color: var(--accent-blue); color: #fff; box-shadow: 0 0 10px rgba(0,210,255,0.3); }
+        .filter-btn.active[data-target="bus"] { background: rgba(0, 210, 255, 0.2); border-color: var(--accent-blue); color: var(--accent-blue); }
+        .filter-btn.active[data-target="ubike"] { background: rgba(57, 255, 14, 0.15); border-color: var(--accent-green); color: var(--accent-green); }
+        .filter-btn.active[data-target="parking"] { background: rgba(157, 78, 221, 0.2); border-color: var(--accent-purple); color: #c4b5fd; }
+
+        /* 地圖主容器 */
+        .traffic-map-container {
+            width: 100%;
+            height: 400px;
+            background: #060a13;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* 使用 CSS 繪製科技風的科博館特調網格背景（模擬地圖線條） */
+        .mock-map-bg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background-color: #050811;
+            background-image: 
+                linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.8;
+        }
+
+        /* 模擬馬路光軌線條 */
+        .map-road {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 210, 255, 0.1);
+        }
+        .road-tw { top: 65%; left: 0; width: 100%; height: 40px; transform: rotate(-5deg); } /* 臺灣大道 */
+        .road-bl { top: 0; left: 35%; width: 50px; height: 100%; } /* 博館路 */
+        .road-jh { top: 25%; left: 0; width: 100%; height: 35px; } /* 健行路 */
+
+        /* 地圖標記（Markers）的基礎樣式 */
+        .map-marker {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            z-index: 2;
+        }
+        .map-marker:hover {
+            transform: scale(1.2);
+            z-index: 10;
+        }
+
+        /* 不同種類 Marker 的發光色彩與科博館網頁對應 */
+        .marker-center { background: linear-gradient(135deg, #00d2ff, #9d4edd); border: 2px solid #fff; animation: pulse-center 2s infinite; width: 40px; height: 40px; }
+        .marker-bus { background: #00a6ff; border: 2px solid #fff; color: #fff; }
+        .marker-ubike { background: #ff9900; border: 2px solid #fff; color: #fff; }
+        .marker-parking { background: #0055ff; border: 2px solid #fff; color: #fff; }
+
+        @keyframes pulse-center {
+            0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 210, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
+        }
+
+        /* 標記在地圖上的具體佈局座標 (對應科博館周邊地理位置) */
+        .m-center { top: 50%; left: 45%; }  /* 國立自然科學博物館主體 */
+        .m-bus-1  { top: 25%; left: 30%; }  /* 健行路公車站 */
+        .m-bus-2  { top: 45%; left: 25%; }  /* 博館路公車站 */
+        .m-bus-3  { top: 70%; left: 20%; }  /* 臺灣大道公車站 */
+        .m-ubike-1 { top: 32%; left: 60%; } /* 健行學士路口 Ubike */
+        .m-ubike-2 { top: 70%; left: 55%; } /* 科博館臺灣大道 Ubike */
+        .m-park-1 { top: 52%; left: 35%; }  /* 博館路地下停車場 */
+        .m-park-2 { top: 28%; left: 50%; }  /* 植物園停車場 */
+
+        /* 資訊浮動提示小窗 (Tooltip) */
+        .marker-tooltip {
+            position: absolute;
+            background: #0d1527;
+            border: 1px solid var(--accent-blue);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            z-index: 20;
+        }
+        .map-marker:hover .marker-tooltip {
+            opacity: 1;
+            transform: translateY(-40px);
+        }
+
+        .menu-option-btn {
+            background: linear-gradient(90deg, rgba(157, 78, 221, 0.2), rgba(0, 210, 255, 0.2));
+            border: 2px solid var(--accent-blue);
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+        }
+
+        .menu-option-btn:hover {
+            border-color: var(--accent-green);
+            background: linear-gradient(90deg, rgba(157, 78, 221, 0.4), rgba(0, 210, 255, 0.4));
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* 展區按鈕式卡片設計 */
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .zone-card {
+            background: rgba(5, 8, 17, 0.7);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid var(--accent-purple);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zone-card::before {
+            content: '點擊探索空間與作品 ➔';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .zone-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.3);
+            background: rgba(13, 21, 39, 0.9);
+        }
+
+        .zone-card:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .zone-card h3 {
+            margin-top: 0;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .zone-card p {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            margin-bottom: 0;
+        }
+
+        .zone-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .tag-sky { background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); }
+        .tag-water { background: rgba(157, 78, 221, 0.15); color: var(--accent-purple); }
+        .tag-earth { background: rgba(57, 255, 14, 0.15); color: var(--accent-green); }
+
+        /* 場域介紹專用區塊樣式 */
+        .field-intro-box {
+            background: rgba(5, 8, 17, 0.8);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.05);
+        }
+        .field-intro-box h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        /* 周邊商品與工作坊網格 */
+        .merch-grid, .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .merch-card, .workshop-card {
+            background: linear-gradient(180deg, rgba(13, 21, 39, 0.8) 0%, rgba(5, 8, 17, 0.9) 100%);
+            padding: 30px 25px 25px 25px;
+            border-radius: 12px;
+            border-top: 3px solid var(--accent-blue);
+            position: relative;
+        }
+
+        /* 升級：周邊商品與工作坊均可點擊 */
+        .merch-card, .workshop-card {
+            border: 2px solid var(--accent-purple);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .merch-card::before {
+            content: '點擊看設計圖 ➔';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            opacity: 0.7;
+        }
+
+        .workshop-card::before {
+            content: '點擊查看詳情 ➔';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            opacity: 0.7;
+        }
+
+        .merch-card:hover, .workshop-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .merch-price, .workshop-meta-tag {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--accent-green);
+            color: #000;
+            font-weight: bold;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(57, 255, 20, 0.4);
+        }
+
+        .merch-card h4, .workshop-card h4 {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .merch-card p, .workshop-card p {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* 圖片視窗特殊樣式 */
+        .image-container {
+            width: 100%;
+            max-height: 400px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #050811;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* FAQ 樣式 */
+        .faq-item {
+            margin-bottom: 25px;
+            background: rgba(5, 8, 17, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-purple);
+        }
+        .faq-question {
+            font-weight: bold;
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .faq-answer {
+            color: #a0aec0;
+            font-size: 0.95rem;
+        }
+
+        /* 票價分組點擊與展開樣式 */
+        .ticket-group-header {
+            cursor: pointer;
+            user-select: none;
+        }
+        .ticket-group-header td {
+            background-color: rgba(0, 210, 255, 0.12) !important;
+            font-weight: bold;
+            color: #fff;
+            border-bottom: 2px solid rgba(0, 210, 255, 0.3) !important;
+            font-size: 1.1rem;
+        }
+        .ticket-group-header:hover td {
+            background-color: rgba(57, 255, 20, 0.1) !important;
+            color: var(--accent-green);
+        }
+        .ticket-detail-row {
+            display: none; /* 預設先摺疊收納 */
+        }
+        .toggle-icon {
+            float: right;
+            color: var(--accent-blue);
+        }
+
+        /* 互動式彈出視窗 */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(5, 8, 17, 0.96); 
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .sub-modal {
+            z-index: 200;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 4% auto; 
+            padding: 40px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            width: 85%;
+            max-width: 950px;
+            border-radius: 16px;
+            box-shadow: 0 0 50px rgba(0, 210, 255, 0.25);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            color: #a0aec0;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-green);
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid var(--accent-blue);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: var(--accent-purple);
+            border-color: var(--accent-green);
+        }
+
+        .artwork-item, .detail-box {
+            background: rgba(5, 8, 17, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .artwork-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative; /* 為了放置右下角的提示文字 */
+        }
+
+        .artwork-item:hover {
+            transform: translateX(8px); /* 滑鼠移過去時往右微推 */
+            border-left-color: var(--accent-green); /* 左側邊框變色 */
+            background: rgba(13, 21, 39, 0.9);
+            box-shadow: 0 4px 20px rgba(0, 210, 255, 0.15);
+        }
+
+        /* 右下角「點擊查看」的動態文字 */
+        .artwork-item::after {
+            content: '點擊查看作品詳情 ➔';
+            position: absolute;
+            bottom: 25px;
+            right: 30px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .artwork-item:hover::after {
+            opacity: 1;
+            right: 20px; /* 產生微微滑入的效果 */
+        }
+
+        .artwork-item h4 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .artwork-meta, .detail-meta {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        .artwork-meta span, .detail-meta span {
+            color: var(--accent-green);
+            margin-right: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background-color: rgba(0, 210, 255, 0.1);
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            color: #fff;
+            padding: 16px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 25px rgba(57, 255, 14, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: #02040a;
+            font-size: 0.9rem;
+            color: #718096;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>感官複眼：重構地球的棲息光譜</h1>
+        <p>如果我們不再是人類，世界會是什麼樣子？</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="special-menu-bar">
+            <div class="menu-option-btn" onclick="openModal('mapModal')">🗺️ 活動展區地圖</div>
+            <div class="menu-option-btn" onclick="openModal('trafficModal')">🚗 交通方式與展覽地點</div>
+            <div class="menu-option-btn" onclick="openModal('merchModal')">🛍️ 展覽限定周邊商品</div>
+            <div class="menu-option-btn" onclick="openModal('workshopModal')">🎨 假日親子手作工作坊</div>
+            <div class="menu-option-btn" onclick="openModal('receptionModal')" style="grid-column: 1 / -1; margin-top: 5px;">
+                🍵 開幕茶會與多維度展示
+            </div>
+        </div>
+
+        <section id="qrcodeSection" style="margin: 50px auto; max-width: 850px; padding: 0 20px;">
+            <h2 style="color: var(--accent-blue); font-size: 1.8rem; margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 15px; text-shadow: 0 0 10px rgba(0, 210, 255, 0.3);">
+                <i class="fa-solid fa-mobile-screen-button" style="margin-right: 10px;"></i> 展演聯動 ‧ 隨行跨維度體驗
+            </h2>
+
+            <div style="background: rgba(5, 8, 17, 0.8); border: 1px solid rgba(0, 210, 255, 0.25); border-top: 4px solid var(--accent-blue); border-radius: 16px; padding: 35px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 210, 255, 0.1); display: flex; gap: 40px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                
+                <div style="text-align: center; flex-shrink: 0;">
+                    <div style="width: 200px; height: 200px; background: #fff; padding: 12px; border-radius: 14px; box-shadow: 0 0 20px rgba(255,255,255,0.15);">
+                        <img src="./webpic/無題2.png" alt="影展聯動 QR Code" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div style="margin-top: 15px; font-size: 0.85rem; color: #a0aec0; letter-spacing: 1px;">📸 手機相機直接掃描</div>
+                </div>
+
+                <div style="flex: 1; min-width: 280px; text-align: left;">
+                    <h3 style="color: #fff; margin: 0 0 15px 0; font-size: 1.4rem; letter-spacing: 1px;">一碼雙享！解鎖全方位數位隨行體驗</h3>
+                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px;">
+                        為落實「綠色觀展」與環保低碳理念，本展特別將**專屬延伸手遊**與**官方數位導覽手冊**整合於同一個雲端入口。手持行動裝置掃描左側 QR Code，即可同時開啟雙重跨維度體驗：
+                    </p>
+                    
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.95rem; line-height: 1.8;">
+                        <li style="margin-bottom: 12px; padding-left: 28px; position: relative; color: #cbd5e1;">
+                            <i class="fa-solid fa-gamepad" style="position: absolute; left: 0; top: 4px; color: var(--accent-blue);"></i>
+                            <strong style="color: #fff;">🎮 限定延伸互動手遊：</strong>離開展區也能延續具身共感，在手機上繼續解鎖物種的微觀冒險。
+                        </li>
+                        <li style="margin-bottom: 5px; padding-left: 28px; position: relative; color: #cbd5e1;">
+                            <i class="fa-solid fa-book-open" style="position: absolute; left: 0; top: 4px; color: var(--accent-green);"></i>
+                            <strong style="color: #fff;">📖 官方電子導覽手冊：</strong>隨身翻閱策展理念、全展區藝術家詳細檔案與豐富的生態科普圖鑑。
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+            
+        <section>
+            <h2 class="section-title">🌍 關於影展理念</h2>
+            <p>本展定位為具高度互動性的 XR (VR/MR/AR) 生態影展。透過 VR 的「具身認知」特性，讓人類脫離單一視角，化身為 different 物種（鳥類、水母、菌絲等）。這不只是一場視覺饗宴，更是一場關於「生態共感」的實驗，讓觀眾從感官層面理解生物多樣性的脆弱與美麗。</p>
+            <p><strong>📍 垂直生態位動線：</strong>影展巧妙設計了「觀眾旅程」，觀眾在接待衛教區領取專屬的「物種身份卡」後，將會經歷從地底、水域到空中的垂直移動體驗（【地之脈】→【水之息】→【天之眼】），從空間層面完整解鎖地球的棲息光譜。</p>
+        </section>
+        <section>
+            <h2 class="section-title">✨ 三大沉浸式感官展區</h2>
+            <p style="color: #a0aec0; margin-bottom: 25px;">請點擊下方任一展區，即可開啟該生態位的完整場域設計與參展作品頁面：</p>
+            
+            <div class="zones-grid">
+                <div class="zone-card" onclick="openModal('skyModal')">
+                    <span class="zone-tag tag-sky">空中生態位</span>
+                    <h3>🦅 【天之眼】空中區</h3>
+                    <p>打破人類視角，體驗千萬年演化才征服天空的飛行奇蹟，喚起大眾保護脆弱飛行生物的意識。</p>
+                </div>
+
+                <div class="zone-card" onclick="openModal('waterModal')">
+                    <span class="zone-tag tag-water">沉浸水域位</span>
+                    <h3>🐋 【水之息】水域區</h3>
+                    <p>潛入深海與微觀海洋世界，將無形的聲波威脅與微觀塑料垃圾轉化為直觀的視覺衝擊。</p>
+                </div>
+
+                <div class="zone-card" onclick="openModal('earthModal')">
+                    <span class="zone-tag tag-earth">微觀大地位</span>
+                    <h3>🍄 【地之脈】大地區</h3>
+                    <p>深入地表下或化身微小昆蟲，重新審視地底維持數萬年的循環系統與微觀文明落差。</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2 class="section-title" style="color: var(--accent-purple);">🌌 特別展演：太空劇場</h2>
+            <p style="color: #a0aec0; margin-bottom: 25px;">科博館專屬體驗！憑本展全域通行證可免費預約兌換，適合全齡的無穿戴沉浸之旅：</p>
+            
+            <div class="zone-card" onclick="openModal('spaceModal')" style="border-color: var(--accent-purple); box-shadow: inset 0 0 15px rgba(157, 78, 221, 0.05);">
+                <span class="zone-tag tag-water" style="background: rgba(157, 78, 221, 0.2); color: #c4b5fd;">穹頂特映位</span>
+                <h3>🌌 【太空劇場】《Fungi: The Web of Life》特選穹頂片觀影</h3>
+                <p>透過科博館全景穹頂螢幕，帶您進入真菌的微觀與宏觀宇宙。不需配戴頭顯即可探索這些奇妙生物如何串聯地球生態，體驗前所未有的視覺震撼與生命共鳴。</p>
+            </div>
+        </section>
+        <section style="border-top: 3px solid var(--accent-green); box-shadow: 0 0 25px rgba(57, 255, 20, 0.15);">
+            <h2 class="section-title" style="color: var(--accent-green);"><i class="fa-regular fa-calendar-days"></i> ⚡ 影展展演時程</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                
+                <div style="background: rgba(5, 8, 17, 0.5); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03);">
+                    <h4 style="color: #fff; margin-top: 0;"><i class="fa-solid fa-door-open"></i> 日間開放與售票時程</h4>
+                    <p style="margin: 5px 0 0; font-size: 0.95rem; color: #a0aec0; line-height: 1.8;">
+                        <strong>週二至週日 09:00 - 17:00</strong><br>
+                        • 現場售票至 <span style="color: var(--accent-blue); font-weight: bold;">16:30</span> 截止<br>
+                        • 展區最後入場為 <span style="color: var(--accent-blue); font-weight: bold;">17:00</span> 截止<br>
+                        <span style="font-size: 0.85rem; color: #718096;">※ 全展區硬體設備（VR/MR）全面運作，天使導覽員全程一對一貼身配戴與衛教引導。</span>
+                    </p>
+                </div>
+                
+                <div style="background: rgba(5, 8, 17, 0.5); padding: 20px; border-radius: 12px; border: 1px solid var(--accent-purple); box-shadow: inset 0 0 15px rgba(157, 78, 221, 0.05);">
+                    <h4 style="color: var(--accent-purple); margin-top: 0;"><i class="fa-solid fa-calendar-xmark"></i> 休館與特別場次須知</h4>
+                    <p style="margin: 5px 0 0; font-size: 0.95rem; color: #e2e8f0; line-height: 1.8;">
+                        <strong>每逢星期一固定休館</strong><br>
+                        • 若週一適逢<span style="color: var(--accent-green);">國定假日</span>或<span style="color: var(--accent-green);">補假日</span>則照常開放<br>
+                        • 週一白天展區僅提供大專院校相關系所團體預約包場技術導覽。<br>
+                        <span style="font-size: 0.85rem; color: #a0aec0;">※ 太空劇場《Fungi》特選穹頂片場次請憑全域通行證至服務台提前預約劃位。</span>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+        <section style="border-top: 3px solid var(--accent-purple); box-shadow: 0 0 25px rgba(157, 78, 221, 0.15); margin-top: 30px; padding: 0;">
+            
+            <details open style="width: 100%;">
+                
+                <summary class="ticket-group-header" style="list-style: none; outline: none; padding: 40px; display: flex; align-items: center; justify-content: space-between;">
+                    <h2 class="section-title" style="color: var(--accent-purple); margin: 0; border: none; padding: 0;">
+                        <i class="fa-solid fa-film"></i> 🎬 太空劇場 ‧ 特映放映詳細場次表
+                    </h2>
+                    <span class="toggle-icon" style="font-size: 1.2rem; color: var(--accent-purple);">▼</span>
+                </summary>
+
+                <div style="padding: 0 40px 40px 40px;">
+                    <div style="max-width: 600px; margin: 0 auto; background: rgba(5, 8, 17, 0.5); padding: 25px; border-radius: 12px; border: 1px solid var(--accent-purple); box-shadow: inset 0 0 15px rgba(157, 78, 221, 0.05);">
+                        <h4 style="color: #fff; margin-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+                            🚀 《Fungi: The Web of Life》特選穹頂片觀影
+                        </h4>
+                        <div style="font-size: 0.9rem; color: #a0aec0; margin-bottom: 20px; line-height: 1.6;">
+                            🌱 <span style="color: var(--accent-green); font-weight: bold;">每日限定 4 場次</span> ‧ 憑影展全域通行證或特映券至服務台提前劃位進場。
+                        </div>
+                        
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 1.05rem; color: #e2e8f0;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255, 255, 255, 0.1); color: #718096;">
+                                    <th style="padding: 12px 10px; width: 35%;">放映時間</th>
+                                    <th style="padding: 12px 10px;">活動項目 / 備註</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <td style="padding: 14px 10px; font-weight: bold; color: var(--accent-blue); font-size: 1.15rem;">10:15</td>
+                                    <td style="padding: 14px 10px; color: #cbd5e1;">🍄 上半場首映場次</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <td style="padding: 14px 10px; font-weight: bold; color: var(--accent-blue); font-size: 1.15rem;">11:45</td>
+                                    <td style="padding: 14px 10px; color: #cbd5e1;">🍄 中午熱門場次</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <td style="padding: 14px 10px; font-weight: bold; color: var(--accent-blue); font-size: 1.15rem;">13:15</td>
+                                    <td style="padding: 14px 10px; color: #cbd5e1;">🍄 下半場開映場次</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 14px 10px; font-weight: bold; color: var(--accent-blue); font-size: 1.15rem;">14:45</td>
+                                    <td style="padding: 14px 10px; color: #cbd5e1;">🍄 每日最終閉幕場次</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div style="margin-top: 20px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px; font-size: 0.85rem; color: #718096; line-height: 1.6;">
+                            ※ 太空劇場放映時間嚴格對齊科博館正點營運模式。每場次片長 40 分鐘，請務必提早 10 分鐘至 B2 太空劇場入口排隊驗票。
+                        </div>
+                    </div>
+                </div>
+
+            </details>
+        </section>
+        <section>
+            <h2 class="section-title">🎟️ 票務資訊與跨館連動優惠</h2>
+            <p style="color: #a0aec0; margin-bottom: 15px;">💡 請點擊下方各分類對象（如：一般民眾、團體），即可展開/收合詳細的票價方案：</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>對象 / 類別</th>
+                        <th>方案</th>
+                        <th>總計</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="ticket-group-header" onclick="toggleTicketGroup('group-general')">
+                        <td colspan="4">👨‍💼 一般民眾 <span id="group-general-icon" class="toggle-icon">▼</span></td>
+                    </tr>
+                    <tr class="ticket-detail-row group-general">
+                        <td>一般民眾</td>
+                        <td>單一作品體驗券</td>
+                        <td>440</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-general">
+                        <td>一般民眾</td>
+                        <td>任選三項作品體驗</td>
+                        <td>940</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-general">
+                        <td>一般民眾</td>
+                        <td>單區體驗券</td>
+                        <td>1240</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-general">
+                        <td>一般民眾</td>
+                        <td>兩區體驗券</td>
+                        <td>2390</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-general">
+                        <td>一般民眾</td>
+                        <td>全域通行證</td>
+                        <td>3540</td>
+                    </tr>
+
+                    <tr class="ticket-group-header" onclick="toggleTicketGroup('group-child')">
+                        <td colspan="4">👶 兒童與幼童 (未滿6歲 / 12歲以下) <span id="group-child-icon" class="toggle-icon">▼</span></td>
+                    </tr>
+                    <tr class="ticket-detail-row group-child">
+                        <td>未滿 6 歲</td>
+                        <td>-</td>
+                        <td>免費</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-child">
+                        <td>12 歲以下</td>
+                        <td>單一作品體驗券</td>
+                        <td>320</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-child">
+                        <td>12 歲以下</td>
+                        <td>任選三項作品體驗</td>
+                        <td>770</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-child">
+                        <td>12 歲以下</td>
+                        <td>單區體驗券</td>
+                        <td>970</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-child">
+                        <td>12 歲以下</td>
+                        <td>兩區體驗券</td>
+                        <td>1920</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-child">
+                        <td>12 歲以下</td>
+                        <td>全域通行證</td>
+                        <td>2870</td>
+                    </tr>
+
+                    <tr class="ticket-group-header" onclick="toggleTicketGroup('group-team')">
+                        <td colspan="4">👥 團體票券 <span id="group-team-icon" class="toggle-icon">▼</span></td>
+                    </tr>
+                    <tr class="ticket-detail-row group-team">
+                        <td>團體</td>
+                        <td>單一作品體驗券</td>
+                        <td>340(學生320)</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-team">
+                        <td>團體</td>
+                        <td>任選三項作品體驗</td>
+                        <td>1190(學生1170)</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-team">
+                        <td>團體</td>
+                        <td>單區體驗券</td>
+                        <td>1740(學生1720)</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-team">
+                        <td>團體</td>
+                        <td>兩區體驗券</td>
+                        <td>2290(學生2270)</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-team">
+                        <td>團體</td>
+                        <td>全域通行證</td>
+                        <td>3290(學生3270)</td>
+                    </tr>
+
+                    <tr class="ticket-group-header" onclick="toggleTicketGroup('group-elder')">
+                        <td colspan="4">🧓 65歲以上年長者 <span id="group-elder-icon" class="toggle-icon">▼</span></td>
+                    </tr>
+                    <tr class="ticket-detail-row group-elder">
+                        <td>65以上年長者</td>
+                        <td>單一作品體驗券</td>
+                        <td>320</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-elder">
+                        <td>65以上年長者</td>
+                        <td>任選三項作品體驗</td>
+                        <td>770</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-elder">
+                        <td>65以上年長者</td>
+                        <td>單區體驗券</td>
+                        <td>970</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-elder">
+                        <td>65以上年長者</td>
+                        <td>兩區體驗券</td>
+                        <td>1920</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-elder">
+                        <td>65以上年長者</td>
+                        <td>全域通行證</td>
+                        <td>2870</td>
+                    </tr>
+
+                    <tr class="ticket-group-header" onclick="toggleTicketGroup('group-other')">
+                        <td colspan="4">🎖️ 其它優待身份 <span id="group-other-icon" class="toggle-icon">▼</span></td>
+                    </tr>
+                    <tr class="ticket-detail-row group-other">
+                        <td>其它優待身份</td>
+                        <td>單一作品體驗卷</td>
+                        <td>250</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-other">
+                        <td>其它優待身份</td>
+                        <td>任選三項作品體驗</td>
+                        <td>700</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-other">
+                        <td>其它優待身份</td>
+                        <td>單區體驗券</td>
+                        <td>900</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-other">
+                        <td>其它優待身份</td>
+                        <td>兩區體驗券</td>
+                        <td>1850</td>
+                    </tr>
+                    <tr class="ticket-detail-row group-other">
+                        <td>其它優待身份</td>
+                        <td>全域通行證</td>
+                        <td>2800</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 35px; color: var(--accent-green);">💡 憑票享有跨館聯動福利</h3>
+            <ul>
+                <li><strong>太空劇場免費兌換：</strong>憑本展「全域通行證」，【太空劇場】《Fungi: The Web of Life》特選穹頂片觀影（限量預約制）。</li>
+                <li><strong>科博館常設展半價：</strong>憑本展門票，可享有科博館「常設展藍廳/生命科學廳」門票半價優惠。</li>
+                <li><strong>館內消費折扣：</strong>憑票至科博館紀念品店、植物園溫室咖啡廳消費享 9 折。</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="section-title">🏫 大專院校包場與技術導覽</h2>
+            <p>本展針對中台灣大專院校相關科系（如國立中興大學昆蟲學系/生命科學院、東海大學美術學系/數位美學碩士班、逢甲大學建築專業學院/室內設計學系、國立台中科技大學多媒體設計系）進行精準串聯，於週一至週四白天開設師生專屬包場。</p>
+            <div style="background: rgba(157, 78, 221, 0.1); border: 1px solid var(--accent-purple); padding: 20px; border-radius: 12px; margin-top: 15px;">
+                <p style="margin: 0; color: #fff;"><strong style="color: var(--accent-green);">🔥 專場校園福利：</strong>提供師生團體 <strong>8 折優惠</strong>，並由策展人或技術總監親自進行 15 分鐘的<strong>「後台技術與策展心法分享」</strong>，深度剖析 Unity 開發、3D 粒子系統、相機 Up Vector 與 LBE 場域型虛實整合空間設計等核心技術，歡迎各大系所洽詢包場！</p>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-bottom: 50px;">
+            <a href="#" class="cta-button" style="font-size: 1.3rem; padding: 18px 60px;">⚡ 立即預約 / 線上購票 ➔</a>
+        </div>
+
+        <section>
+            <h2 class="section-title">🛡️ 觀展安全與衛教須知 (FAQ)</h2>
+            <div class="faq-item">
+                <div class="faq-question">Q1：觀展時如何確保硬體設備與面部衛生？</div>
+                <div class="faq-answer">展場引進高規格衛生防護，每位體驗者入場皆會發放一次性防汗眼罩，且所有 Meta Quest 3 與 HTC Vive Pro 2 高階頭顯在每次體驗完畢後，皆會放入專業 UVC 消毒機進行光學滅菌與酒精棉片深度擦拭，確保安全無虞。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q2：戴上 VR 頭顯移動時，會不會有碰撞的危險？</div>
+                <div class="faq-answer">展區皆設有高科技感應式防撞圍欄（Guardian System），且展場極度依賴專業人力，全程皆有受過嚴格訓練的「天使導覽員」進行一對一或一對二的貼身引導與配戴協助，保障絕對的空間移動安全。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q3：小朋友可以觀看嗎？會不會影響視力或產生 3D 暈？</div>
+                <div class="faq-answer">本展特別制定了「感官敏感度」分級指南。考量到兒童視力發育，12 歲以下兒童單次 VR 體驗強烈建議控制在 5-8 分鐘內，現場導覽員會嚴格控管。另外，針對較容易 3D 暈的長者或幼童，極力推薦【太空劇場】全幅穹頂投影的《Fungi: The Web of Life》定目片，免配戴頭顯即可全齡舒適沉浸。</div>
+            </div>
+        </section>
+    </div>
+
+    <div id="skyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('skyModal')">&times;</span>
+            <span class="zone-tag tag-sky">空中生態位</span>
+            <h2>🦅 【天之眼】展區詳細介紹</h2>
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-blue);">
+                <h3>🏛️ 展場場域配置與物理特效</h3>
+                <p><strong>體感裝置：</strong>本展區特別採用高規格的<strong>「半懸吊座椅」或「開放式立位體驗」</strong>，徹底打破人類雙腳站立的重力限制，完美模擬鳥類與昆蟲在擺脫引力、於空中調整飛行姿態時的生理感知。</p>
+                <p><strong>共享觀看機制：</strong>展位外側架設了大型高畫質投影牆，採用共享觀看設計。當體驗者戴上頭顯時，外側螢幕會<strong>同步投影出參與者正在經歷的「360度複眼/鳥類視角畫面」</strong>，並與實體的森林風效、自然環境音效（森林聲、鳥鳴）交織，讓排隊等待的散客也能共同駐足觀賞，創造極高的社群擴散力。</p>
+            </div>
+            <h3 style="color:#fff; font-size:1.4rem; margin-top:30px; margin-bottom:20px;">🎬 本區參展作品清單</h3>
+            <div class="artwork-item" onclick="openProductModal('animalEyesDetailModal')">
+                <h4>1. 《In the Eyes of the Animal》（在動物眼中）</h4>
+                <div class="artwork-meta"><span>分級：護理級 (6+)</span> <span>視覺體驗：3D粒子、感官模擬</span></div>
+                <p><strong>第一人稱視角：</strong>【蜻蜓視角】模擬 300 度的廣角複眼，色彩飽和度極高，對動態極其敏銳；【貓頭鷹視角】強化夜視力，以灰階與對比度呈現森林的垂直層次。</p>
+                <p><strong>保育核心：</strong>這是一場關於「生物感官與棲地」的旅程，帶領人類理解森林對不同物種的特殊生態感官意義。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Bee')">
+                <h4>2. 《Bee Simulator VR》（蜜蜂模擬器VR版）</h4>
+                <div class="artwork-meta"><span>分級：普遍級（操作直覺，極適合親子）</span> <span>形式：MR/VR 互動</span></div>
+                <p><strong>第一人稱視角：</strong>工蜂。</p>
+                <p><strong>保育核心：</strong>透過「蜜蜂視角」看見花粉與紫外線路徑。這是一場關於「授粉與糧食危機」的教育賽程，體驗者必須保護蜂巢免受人類開發的威脅。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Eagle')">
+                <h4>3. 《Eagle Mounted Camera To Show Effect of Climate Change on Alps Glacier Reduction》</h4>
+                <div class="artwork-meta"><span>主角：白尾海雕「維克多 (Victor)」</span> <span>技術：360度特製攝影機</span></div>
+                <p><strong>體驗內容：</strong>團隊在老鷹背上安裝攝影機，讓牠在歐洲阿爾卑斯山脈（白朗峰周邊）上空翱翔。透過一隻鳥的視角，向人類赤裸展示氣候變遷下我們正在失去的冰川危機。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Bird')">
+                <h4>4. 《擬鳥》</h4>
+                <div class="artwork-meta"><span>技術：體感硬體 + 仿生操作</span> <span>音效：模擬高空風切、鳳凰谷山林蟲鳴與大冠鷲鳴叫</span></div>
+                <p><strong>視覺體驗：</strong>化身大冠鷲在南投鳳凰谷上空翱翔，以第一人稱視角沿著神秘羽毛軌跡俯衝與轉向，貼近穿梭於山林峽谷之間，展開搜救好友「熊鷹」的冒險。</p>
+                <p><strong>核心保育議題：</strong>山林生態與台灣猛禽棲地保護。大冠鷲與熊鷹皆為台灣珍貴的生態指標，影片展示了鳳凰谷的生物多樣性，並透過科技島嶼的沉浸式體驗，呼籲大眾關注森林棲地完整性與野生鳥類救援的重要議題。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="waterModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('waterModal')">&times;</span>
+            <span class="zone-tag tag-water">沉浸水域位</span>
+            <h2>🐋 【水之息】展區詳細介紹</h2>
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-purple);">
+                <h3>🏛️ 展場場域配置與物理特效</h3>
+                <p><strong>空間選址：</strong>本展區特別將體驗現場大膽設置於<strong>科博館植物園的真實熱帶雨林水池旁</strong>，是本次展覽最大的硬體亮點與跨界實驗。</p>
+                <p><strong>光影與環境疊加：</strong>現場運用高流明專業投影機與LED數位燈光，將象徵海洋生物發光（Bioluminescence）的<strong>螢光藍、深海綠光束，直接打在植物園的真實實體水面上</strong>。當觀眾戴著頭顯體驗深海與虎鯨作品時，耳邊響起的是池畔真實的潺潺水聲，空氣中瀰漫著熱帶溫室自帶的潮濕水氣，達成視覺、聽覺、觸覺虛實整合的最高境界。</p>
+                <p><strong>共享設計：</strong>排隊區投影牆同樣會同步播放體驗者看到的聲納畫面並加入「感官數據視覺化」特效，讓旁觀者產生共時沉浸感。</p>
+            </div>
+            <h3 style="color:#fff; font-size:1.4rem; margin-top:30px; margin-bottom:20px;">🎬 本區參展作品清單</h3>
+            <div class="artwork-item" onclick="openProductModal('Drop')">
+                <h4>1. 《Drop in the Ocean》（滄海一粟）</h4>
+                <div class="artwork-meta"><span>分級：普遍級 (6+)</span> <span>榮譽：威尼斯影展入圍、多倫多影展選映</span></div>
+                <p><strong>動物視角：</strong>水母、微型浮游生物。</p>
+                <p><strong>體驗內容：</strong>觀眾會縮小成幾公分大，騎在一隻發光水母的背上。從微觀視角看出去，原本微小的塑膠垃圾碎屑變成了巨大的威脅，具備極高的敘事水準。</p>
+                <p><strong>保育重點：</strong>海洋塑膠汙染與微塑膠危機。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Distance')">
+                <h4>2. 《Critical Distance》（關鍵距離）</h4>
+                <div class="artwork-meta"><span>分級：普遍級（免空間位移，安全度高）</span> <span>技術：混合實境 (MR / HoloLens 2)</span></div>
+                <p><strong>體驗內容：</strong>聚焦於太平洋西北地區瀕危的「南方定居型虎鯨 (J-Pod)」。將虎鯨的「回聲定位」視覺化，讓觀眾以非人類的感官體驗牠們如何在深海中溝通與獵食。核心任務在於展示人類產生的「海洋噪音污染」如何干擾虎鯨的生存，將無形的威脅轉化為直觀視覺衝擊。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Mars')">
+                <h4>3. 《Jupiter & Mars》（朱比特與瑪爾斯）</h4>
+                <div class="artwork-meta"><span>視角主體：海豚 (Jupiter)</span> <span>指導單位：國際保育組織 SeaLegacy</span></div>
+                <p><strong>互動機制：</strong>最具遊戲性的保育首選。玩家扮演擁有「聲納視覺」的海豚，與另一隻 AI 夥伴合作，在後末日的淹沒城市中穿梭。核心任務是恢復受損的海洋生態系統，模擬海豚在不同光譜下感知環境的方式。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Out')">
+                <h4>4. 《Out of the Blue》（意外驚喜）</h4>
+                <div class="artwork-meta"><span>導演：Sophie Ansel</span> <span>製作單位：VR for Good (Oculus)</span></div>
+                <p><strong>體驗視角：</strong>漁民、魚群。</p>
+                <p><strong>內容重點：</strong>講述墨西哥卡波普爾莫（Cabo Pulmo）漁民家族的故事。他們決定停止捕魚，將家園轉變為保護區，最終讓原本被視為「水下荒漠」的海域成功變回充滿鯊魚與巨大魚群的「世界水族館」。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="earthModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('earthModal')">&times;</span>
+            <span class="zone-tag tag-earth">微觀大地位</span>
+            <h2>🍄 【地之脈】展區詳細介紹</h2>
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-green);">
+                <h3>🏛️ 展場場域配置與物理特效</h3>
+                <p><strong>空間布局：</strong>為了讓大眾完全沉浸在微觀昆蟲與地底根系的世界，本展區特別打破常規，在現場<strong>大量設置了厚實的軟地墊與低矮休息區。體驗者在觀展時可坐、可臥、可躺</strong>，以極低的視角重構對大地的感知。</p>
+                <p><strong>技術與共享展示：</strong>本區作品包含了極為複雜的「表面對齊（Surface Alignment）機制」與動態生長節點。外側投影牆將同步播放體驗者經歷的 3D 粒子與化學訊號擴散效果，搭配幽暗神秘的地底環境音，將無形的微生物化學訊號對話轉化為直觀的視覺藝術盛宴，讓旁觀者一同體會土壤循環系統的數萬年脈動。</p>
+            </div>
+            <h3 style="color:#fff; font-size:1.4rem; margin-top:30px; margin-bottom:20px;">🎬 本區參展作品清單</h3>
+            <div class="artwork-item" onclick="openProductModal('Fungi')">
+                <h4>1. 《Fungi: The Web of Life》（菌絲網路的微觀脈動）</h4>
+                <div class="artwork-meta"><span>非人類視角：地表下交織的菌絲</span> <span>技術美術：動態生長節點與粒子系統</span></div>
+                <p><strong>體驗內容：</strong>你不再是行走的生物，而是地表下交織的菌絲。透過傳輸養分與化學訊號，視覺化觀察植物間的「對話」。</p>
+                <p><strong>生態保育核心：</strong>強調土壤健康與生物多樣性。展示土地的價值不在於地皮，而在於地底那套維持數萬年的循環系統。其技術對理解複雜的粒子美術表現非常有幫助。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Metamorphosis')">
+                <h4>2. 《Metamorphosis VR》（變形記）</h4>
+                <div class="artwork-meta"><span>分級：輔導級 (12+)</span> <span>技術看點：超近距離物件碰撞與細緻紋理</span></div>
+                <p><strong>體驗視角：</strong>昆蟲（如甲蟲或蟑螂）。</p>
+                <p><strong>體驗內容：</strong>改編自卡夫卡小說。當玩家視角極低時，普通的地板縫隙會變成深淵，完美呈現「微觀世界看人類文明」的視覺落差，為場景設計提供全新思路。模糊人類與害蟲的邊界，重新審視我們對地表微小生物的偏見。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Hsuan')">
+                <h4>3. 玄奘大學《虛擬實境沉浸體驗》親臨動物保育現場</h4>
+                <div class="artwork-meta"><span>特色：化身為石虎、海龜等瀕危動物</span> <span>技術：VR互動與觸覺回饋 (Haptic)</span></div>
+                <p><strong>體驗內容：</strong>以動物低頭視角觀察世界，體驗覓食求生的艱辛。當玩家遭遇路殺或誤食垃圾時，控制器會產生強烈震動，強化真實情緒連結。</p>
+                <p><strong>保育訊息：</strong>透過遊戲式學習，讓大眾直觀理解路殺、環境毒素及海洋垃圾對物種的危害，並倡導友善耕作與無毒農業的重要性。</p>
+            </div>
+            <div class="artwork-item" onclick="openProductModal('Japan')">
+                <h4>4. 日本東急度假村《AniMallook》動物視角森林探險</h4>
+                <div class="artwork-meta"><span>技術：配合場景產生強風等物理特效</span> <span>機制：設施部分收益投入森林調查</span></div>
+                <p><strong>體驗內容：</strong>遊客化身為森林裡的小動物或鳥類，在真實的蓼科森林中以非日常的視點觀察自然萬物，引發大眾對自然的好奇心與興趣。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="spaceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('spaceModal')">&times;</span>
+            <span class="zone-tag tag-water" style="background: rgba(157, 78, 221, 0.2); color: #c4b5fd;">穹頂特映位</span>
+            <h2>🌌 【太空劇場】《Fungi: The Web of Life》特選穹頂片觀影</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/fungimovie.png" alt="太空劇場穹頂示意圖">
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-purple);">
+                <h3>🏛️ 沉浸式穹頂場域</h3>
+                <p><strong>全幅包覆視野：</strong>結合科博館極具代表性的「太空劇場」穹頂螢幕。體驗者不需配戴任何 VR 裝置，只需仰躺在傾斜座椅上，即可享受極致的沉浸式觀影。</p>
+                <p><strong>全齡無暈眩體驗：</strong>由於捨棄了頭戴式設備，本展區徹底排除了 3D 暈的可能。對於感官較敏感的長者、孕婦或 12 歲以下兒童而言，是最完美的生態沉浸首選！</p>
+            </div>
+            
+            <h3 style="color:#fff; font-size:1.4rem; margin-top:30px; margin-bottom:20px;">🎬 作品深度解析</h3>
+            <div class="artwork-item" style="border-left-color: var(--accent-purple);">
+                <h4>《Fungi: The Web of Life》（真菌：生命之網）</h4>
+                <div class="artwork-meta">
+                    <span style="color: #c4b5fd;">旁白：碧玉 (Björk)</span> 
+                    <span style="color: #c4b5fd;">片長：40 分鐘</span>
+                </div>
+                <p style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">地球上絕大多數的生命，皆由一張我們才剛開始理解的龐大隱形網絡所連結。在植物與動物的世界之間，隱藏著另一個世界——真菌王國。從古老的塔斯馬尼亞塔金雨林，到中國雲南省的神祕荒野，一位英國生物學家在塔斯馬尼亞古老的塔金雨林中尋找一種罕見的藍色蘑菇，揭示了真菌非凡的能力。真菌或許能為人類的問題提供解決方案，而數以百萬計的真菌物種仍有待發現。讓我們一同探索如何運用真菌，來解決當今地球面臨的一些重大挑戰。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mapModal" class="modal">
+        <div class="modal-content" style="max-width: 1050px;">
+            <span class="close-btn" onclick="closeModal('mapModal')">&times;</span>
+            <span class="zone-tag" id="modalZoneTag" style="background: linear-gradient(135deg, #00d2ff, #0055ff); color: #fff;">植物園溫室</span>
+            <h2>🗺️ 國立自然科學博物館 ‧ 影展場域地圖</h2>
+            <p style="color: #a0aec0; margin-bottom: 25px;">本展精心串聯科博館不同展館，請點擊下方按鈕切換展區，滑鼠移至展位即可解鎖對應 XR 作品資訊：</p>
+            
+            <div class="map-tabs" style="display: flex; gap: 12px; margin-bottom: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px;">
+                <div class="map-tab-btn menu-option-btn-sky" onclick="switchMapContent('sky')">🦅 天之眼展區</div>
+                <div class="map-tab-btn menu-option-btn-water active" onclick="switchMapContent('water')">🐋 水之息展區</div>
+                <div class="map-tab-btn menu-option-btn-earth" onclick="switchMapContent('earth')">🍄 地之脈展區</div>
+                <div class="map-tab-btn menu-option-btn-space active" onclick="switchMapContent('space')">🚀 太空劇場特選</div> </div>
+            </div>
+
+            <div class="map-container-box">
+                
+                <div class="vector-map-frame">
+                    
+                    <div id="map-shape-water" class="map-wrapper-layer">
+                        <div class="greenhouse-circle-bg">
+                            <div class="greenhouse-pond">💧植物園<br>中心水池區</div>
+                            <div class="greenhouse-track"></div>
+                            
+                            <div class="map-room spot-water-a" onmouseover="syncMap('info-spot-a')" onmouseout="clearSync()" onclick="openProductModal('Out')">
+                                <span class="spot-tag">A</span>
+                            </div>
+                            <div class="map-room spot-water-b featured" onmouseover="syncMap('info-spot-b')" onmouseout="clearSync()" onclick="openProductModal('Mars')">
+                                <span class="spot-tag">B</span>
+                            </div>
+                            <div class="map-room spot-water-c" onmouseover="syncMap('info-spot-c')" onmouseout="clearSync()" onclick="openProductModal('Distance')">
+                                <span class="spot-tag">C</span>
+                            </div>
+                            <div class="map-room spot-water-d" onmouseover="syncMap('info-spot-d')" onmouseout="clearSync()" onclick="openProductModal('Drop')">
+                                <span class="spot-tag">D</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="map-shape-sky" class="map-wrapper-layer" style="display: none;">
+                        <div class="flight-zone-polygon-bg">
+                            <div class="flight-core-label">🦅 2F 生命征服天空 (Flight)</div>
+                            <div class="flight-grid-line line-h"></div>
+                            <div class="flight-grid-line line-v"></div>
+                            
+                            <div class="map-room spot-sky-a" onmouseover="syncMap('info-sky-spot-a')" onmouseout="clearSync()" onclick="openProductModal('Bird')">
+                                <span class="spot-tag">A</span>
+                            </div>
+                            <div class="map-room spot-sky-b featured" onmouseover="syncMap('info-sky-spot-b')" onmouseout="clearSync()" onclick="openProductModal('Eagle')">
+                                <span class="spot-tag">B</span>
+                            </div>
+                            <div class="map-room spot-sky-c" onmouseover="syncMap('info-sky-spot-c')" onmouseout="clearSync()" onclick="openProductModal('Bee')">
+                                <span class="spot-tag">C</span>
+                            </div>
+                            <div class="map-room spot-sky-d" onmouseover="syncMap('info-sky-spot-d')" onmouseout="clearSync()" onclick="openProductModal('animalEyesDetailModal')">
+                                <span class="spot-tag">D</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="map-shape-earth" class="map-wrapper-layer" style="display: none;">
+                        <div class="earth-zone-polygon-bg">
+                            <div class="earth-core-label">🍄 2F 芸芸眾生 ‧ 臺灣生態</div>
+                            <div class="earth-organic-track"></div>
+                            
+                            <div class="map-room spot-earth-i" onmouseover="syncMap('info-earth-spot-i')" onmouseout="clearSync()" onclick="openProductModal('Fungi')">
+                                <span class="spot-tag">I</span>
+                            </div>
+                            <div class="map-room spot-earth-j" onmouseover="syncMap('info-earth-spot-j')" onmouseout="clearSync()" onclick="openProductModal('Metamorphosis')">
+                                <span class="spot-tag">J</span>
+                            </div>
+                            <div class="map-room spot-earth-k featured" onmouseover="syncMap('info-earth-spot-k')" onmouseout="clearSync()" onclick="openProductModal('Hsuan')">
+                                <span class="spot-tag">K</span>
+                            </div>
+                            <div class="map-room spot-earth-l" onmouseover="syncMap('info-earth-spot-l')" onmouseout="clearSync()" onclick="openProductModal('Japan')">
+                                <span class="spot-tag">L</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="map-shape-space" class="map-wrapper-layer" style="display: none;">
+                        <div class="b2-theater-layout-bg">
+                            <div class="b2-theater-box-shape">
+                                <div class="b2-entrance-arrow">▲ 入口</div>
+                                
+                                <div class="map-room spot-space-m featured" onmouseover="syncMap('info-space-spot-m')" onmouseout="clearSync()" onclick="openProductModal('spaceModal')">
+                                    <span class="spot-tag">M</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="map-info-panel">
+                    
+                    <div id="info-list-sky" class="map-panel-content" style="display: none;">
+                        <div id="info-sky-spot-a" class="map-info-item" onclick="openProductModal('Bird')" onmouseover="highlightMarker('.spot-sky-a')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#39ff14;">🦅 展位 A ‧ 仿生雙翼主舞台</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《擬鳥》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">化身台灣大冠鷲翱翔鳳凰谷，張開雙手如同真實雙翼進行具身操控搜救冒險。</p>
+                        </div>
+                        <div id="info-sky-spot-b" class="map-info-item highlight-orange" onclick="openProductModal('Eagle')" onmouseover="highlightMarker('.spot-sky-b')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#ff9e59;">⚡ 展位 B ‧ 冰川風動體感艙</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Eagle Mounted Camera...》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#e2e8f0;">隨老鷹 Victor 實拍 360 度高空鏡頭滑翔，配合實體風切，直擊阿爾卑斯山冰川危機。</p>
+                        </div>
+                        <div id="info-sky-spot-c" class="map-info-item" onclick="openProductModal('Bee')" onmouseover="highlightMarker('.spot-sky-c')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#00d2ff;">📍 展位 C ‧ 親子微觀飛行區</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Bee Simulator VR》（蜜蜂模擬器）</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">工蜂第一人稱探險，看見紫外線花粉路徑，在遊戲化互動中關注生態與糧食危機。</p>
+                        </div>
+                        <div id="info-sky-spot-d" class="map-info-item" onclick="openProductModal('animalEyesDetailModal')" onmouseover="highlightMarker('.spot-sky-d')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#00d2ff;">📍 展位 D ‧ 西側複眼模擬艙</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《In the Eyes of the Animal》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">化身蜻蜓解鎖 300 度廣角複眼。連動 Subpac 體感背包讓脊椎同步感受振翅與跳躍物理震動。</p>
+                        </div>
+                    </div>
+                    
+                    <div id="info-list-water" class="map-panel-content">
+                        <div id="info-spot-a" class="map-info-item" onclick="openProductModal('Out')" onmouseover="highlightMarker('.spot-water-a')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#00d2ff;">📍 展位 A ‧ 溫室入口特展區</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Out of the Blue》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">透過 8 歲男孩的視角潛入墨西哥深海，見證水下荒漠重生為世界水族館的海洋奇蹟。</p>
+                        </div>
+                        <div id="info-spot-b" class="map-info-item highlight-orange" onclick="openProductModal('Mars')" onmouseover="highlightMarker('.spot-water-b')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#ff9e59;">⚡ 展位 B ‧ 溫室水池觀景台</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Jupiter & Mars》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#e2e8f0;">化身擁有聲納視覺的海豚，在人類消失後的淹沒城市霓虹海洋中展開解謎冒險。</p>
+                        </div>
+                        <div id="info-spot-c" class="map-info-item" onclick="openProductModal('Distance')" onmouseover="highlightMarker('.spot-water-c')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#00d2ff;">📍 展位 C ‧ 雨林環型空中步道</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Critical Distance》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">利用 MR 技術將虎鯨的「回聲定位」視覺化，直面人類噪音干擾生存的無形危機。</p>
+                        </div>
+                        <div id="info-spot-d" class="map-info-item" onclick="openProductModal('Drop')" onmouseover="highlightMarker('.spot-water-d')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#00d2ff;">📍 展位 D ‧ 溫室中央體驗核心</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Drop in the Ocean Parth》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">縮小為微型浮游生命，騎乘在發光水母背上，赤裸面對微塑膠帶來的致命衝擊。</p>
+                        </div>
+                    </div>
+
+                    <div id="info-list-earth" class="map-panel-content" style="display: none;">
+                        <div id="info-earth-spot-i" class="map-info-item" onclick="openProductModal('Fungi')" onmouseover="highlightMarker('.spot-earth-i')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#9d4edd;">🍄 展位 I ‧ 菌絲網路探索艙</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Fungi: The Web of Life》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">放低姿態化身地下交織的菌絲網路，利用動態粒子與生長節點，視覺化觀察土壤循環對話。</p>
+                        </div>
+                        <div id="info-earth-spot-j" class="map-info-item" onclick="openProductModal('Metamorphosis')" onmouseover="highlightMarker('.spot-earth-j')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#9d4edd;">🪲 展位 J ‧ 超低視角文明落差區</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Metamorphosis VR》（變形記）</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">改編自卡夫卡小說。化身為一隻蟑螂在巨大的房間裡穿梭，從地板縫隙體驗微觀文明落差。</p>
+                        </div>
+                        <div id="info-earth-spot-k" class="map-info-item highlight-orange" onclick="openProductModal('Hsuan')" onmouseover="highlightMarker('.spot-earth-k')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#ff9e59;">⚡ 展位 K ‧ 臺灣瀕危物種舞台</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">玄奘大學《虛擬實境沉浸體驗》</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#e2e8f0;">蹲下身軀化身晝伏夜出的石虎，擺動雙手潛行於林地。誤踩捕獸夾時觸發控制器強烈震動回饋。</p>
+                        </div>
+                        <div id="info-earth-spot-l" class="map-info-item" onclick="openProductModal('Japan')" onmouseover="highlightMarker('.spot-earth-l')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#9d4edd;">🦌 展位 L ‧ 廖科森林森林探險位</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《AniMallook》動物視角森林探險</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#a0aec0;">走進 STYLY 沉浸虛擬自然界。一窺鹿等野生動物的獨特視覺色調，配合真實物理強風特效。</p>
+                        </div>
+                    </div>
+                    <div id="info-list-space" class="map-panel-content" style="display: none;">
+                        <div id="info-space-spot-m" class="map-info-item highlight-orange" style="cursor: pointer;" onclick="openProductModal('spaceModal')" onmouseover="highlightMarker('.spot-space-m')" onmouseout="clearMarkerHighlight()">
+                            <h4 style="color:#ff9e59;">⚡ 展位 M ‧ 穹頂球幕主劇場 (點擊查看詳情)</h4>
+                            <h3 style="margin: 5px 0; color: #fff; font-size: 1.15rem;">《Fungi: The Web of Life》（真菌：生命之網）</h3>
+                            <p style="margin:0; font-size:0.85rem; color:#e2e8f0;">【特選穹頂片觀影】憑全域通行證免費兌換！仰躺在科博館太空劇場傾斜座椅上，享受全幅包覆球幕視野，免配戴 VR 頭顯即可全齡舒適沉浸於真菌微觀宇宙中。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="merchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('merchModal')">&times;</span>
+            <span class="zone-tag tag-water">限定企劃</span>
+            <h2>🛍️ 展覽限定：感官重構周邊商品清單</h2>
+            <p style="color:#a0aec0; margin-bottom:30px;">將非人類的感官體驗帶回家！點擊下方任一商品，解鎖精美概念示意圖：</p>
+            
+            <div class="merch-grid">
+                <div class="merch-card" onclick="openProductModal('toteModal')">
+                    <div class="merch-price">$480 - $580</div>
+                    <h4>UV 感光變色帆布袋 (The UV Vision Tote)</h4>
+                    <p>袋子上印有普通的植物圖騰，當背到太陽光下時，隱藏的「昆蟲視角」花紋（如花蜜路徑指示線）會因 UV 紫外光即時顯現，極具實用性。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('coasterModal')">
+                    <div class="merch-price">$199 - $250</div>
+                    <h4>疏水塗層「水珠」杯墊 (The Hydrophobic Coaster)</h4>
+                    <p>表面印有深海圖騰，並塗上納米級疏水塗層。當冷飲的水珠滴下時，水珠會像在荷葉上或水鳥羽毛上一樣，形成完美的球狀滾動。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('stoneModal')">
+                    <div class="merch-price">$300 TWD</div>
+                    <h4>與作品結合的環保擴香石</h4>
+                    <p>特製成自然森林或深海環境幾何輪廓。現場提供森林與海洋的生態特調氣味，將抽象的無形記憶實體化，帶回陸地根系與水下沉浸的嗅覺回感。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('animalModal')">
+                    <div class="merch-price">$100 TWD</div>
+                    <h4>3D列印生態小動物模型</h4>
+                    <p>精選本展作品中的指標性與保育類物種（如老鷹、翠鳥、水母等），利用可完全生物降解的環保材料進行高精度3D列印。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('stickerModal')">
+                    <div class="merch-price">$120 - $150</div>
+                    <h4>AR 複眼濾鏡悠遊卡貼 (AR-Enabled EasyCard Sticker)</h4>
+                    <p>具有特殊印刷的悠遊卡貼紙。當觀眾使用手機掃描貼紙時（透過 WebAR），螢幕會立即顯示「複眼濾鏡」或「聲納模式」。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('puttyModal')">
+                    <div class="merch-price">$50 - $80</div>
+                    <h4>「感官變色」神奇黏土 (The Sensory-Shift Putty)</h4>
+                    <p>加入「溫感」或「UV光感」材料。手溫拿捏會從深色變淺色（模擬蛇類熱感應）；用小手電筒照射會顯現鮮豔條紋。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('holderModal')">
+                    <div class="merch-price">$450 - $550</div>
+                    <h4>壁虎「奈米吸附」手機支架 (The Gecko-Grip Phone Holder)</h4>
+                    <p>利用模擬壁虎趾墊的「微奈米結構吸附技術」，不需要膠水就能牢牢吸住平滑表面。外型採壁虎手掌設計。</p>
+                </div>
+
+                <div class="merch-card" onclick="openProductModal('clothModal')">
+                    <div class="merch-price">$89 - $129</div>
+                    <h4>複眼擦拭布：微纖維「鏡片守護者」</h4>
+                    <p>布面滿版印刷萬花筒風格的「複眼幾何圖形」。使用高階超細纖維，最適合 VR 玩家用來擦拭頭顯鏡片、日常眼鏡或筆電螢幕。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="receptionModal" class="modal">
+        <div class="modal-content" style="max-width: 1050px;">
+            <span class="close-btn" onclick="closeModal('receptionModal')">&times;</span>
+            <span class="zone-tag tag-earth" style="background: linear-gradient(135deg, var(--accent-green), var(--accent-blue)); color: #000; font-weight: bold;">限定企劃</span>
+            <h2>🍵 開幕特別企劃：茶會與多維度展示</h2>
+            <p style="color:#a0aec0; margin-bottom:30px;">跨界媒體與嘉賓共同見證的感官重構盛會！點擊下方任一項目解鎖詳細概念或專家心法：</p>
+            
+            <div class="merch-grid">
+                
+                <div class="merch-card" style="border-top: 3px solid var(--accent-green);" onclick="openProductModal('foodDetailModal')">
+                    <div class="merch-price">限定提供</div>
+                    <h4>「生態友善」主題輕食</h4>
+                    <p>將抽象的生物科技轉化為舌尖上的體驗。結合科博館植物園的天然氛圍，提供兼具視覺與環保理念的精緻低碳、印有菌絲網絡與複眼幾何圖騰的造型點心。</p>
+                </div>
+
+                <div class="merch-card" style="border-top: 3px solid var(--accent-blue);" onclick="openProductModal('wallDetailModal')">
+                    <div class="merch-price">技術展示</div>
+                    <h4>多維度視角切換投影牆</h4>
+                    <p>現場巨大投影牆同步播放體驗者看到的 VR 畫面，並加入「感官數據視覺化」特效。讓沒戴頭顯的嘉賓也能在昆蟲複眼、海洋聲納與人類視野間自由切換。</p>
+                </div>
+
+                <div class="merch-card" style="border-top: 3px solid var(--accent-purple);" onclick="openProductModal('teacherWuModal')">
+                    <div class="merch-price">生態教育</div>
+                    <h4>生態專家：昆蟲擾西（吳沁婕）</h4>
+                    <p>現場親自體驗《Bee Simulator》，並透過巨型投影牆向媒體與大眾直擊引導「昆蟲第一人稱視角」，極具親和力、話題性與大眾科普教育感染力。</p>
+                </div>
+
+                <div class="merch-card" style="border-top: 3px solid var(--accent-purple);" onclick="openProductModal('taiDaiModal')">
+                    <div class="merch-price">環保代表</div>
+                    <h4>影像作家：阿泰與呆呆</h4>
+                    <p>作為台灣戶外自然界的關鍵意見領袖，親臨現場分享具身化非人類感官體驗後的環境共鳴，強力連結山林大自然與戶外環保人士社群。</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="teacherWuModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:650px; text-align: center;">
+            <span class="close-btn" onclick="closeProductModal('teacherWuModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('teacherWuModal')" style="display: block; width: fit-content; margin: 0 auto 20px auto;">◀ 返回茶會項目清單</div>
+            
+            <div style="width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--accent-green); margin: 20px auto; overflow: hidden; box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); display: flex; justify-content: center; align-items: center;">
+                <img src="./webpic/吳沁婕.png" alt="昆蟲擾西 吳沁婕" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <span class="zone-tag tag-sky" style="background: rgba(157, 78, 221, 0.2); color: #c4b5fd; padding: 4px 14px;">生態教育家 ‧ 領航員</span>
+            <h2 style="color: #fff; margin-top: 15px;">昆蟲擾西（吳沁婕）</h2>
+            <div class="detail-box" style="text-align: left; border-left-color: var(--accent-purple); margin-top: 20px;">
+                <h4>📋 開幕領航重點：</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.7;">知名科普作家與生態教育工作者。開幕當天將引導貴賓解鎖微觀世界。擾西表示：「透過 XR 的具身認知，孩子能看見蜜蜂眼中的紫外線路徑，這種感官重構能消弭人類對害蟲的偏見，轉為最純粹的演化讚嘆！」</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="taiDaiModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:650px; text-align: center;">
+            <span class="close-btn" onclick="closeProductModal('taiDaiModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('taiDaiModal')" style="display: block; width: fit-content; margin: 0 auto 20px auto;">◀ 返回茶會項目清單</div>
+            
+            <div style="width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--accent-green); margin: 20px auto; overflow: hidden; box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); display: flex; justify-content: center; align-items: center;">
+                <img src="./webpic/阿呆.png" alt="阿泰與呆呆" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <span class="zone-tag tag-sky" style="background: rgba(157, 78, 221, 0.2); color: #c4b5fd; padding: 4px 14px;">影像作家 / 山林環保代表</span>
+            <h2 style="color: #fff; margin-top: 15px;">阿泰與呆呆</h2>
+            <div class="detail-box" style="text-align: left; border-left-color: var(--accent-blue); margin-top: 20px;">
+                <h4>📋 開幕領航重點：</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.7;">《呆呆步道》山林影像作家。走過無數大自然荒野的他們，將在茶會現場分享具身化大冠鷲（擬鳥作品）高空搜救視角的深刻體驗，從美學與環境共鳴出發，號召戶外社群共同關注台灣本土生態島嶼的脆弱與永續防護。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="foodDetailModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:650px;">
+            <span class="close-btn" onclick="closeProductModal('foodDetailModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('foodDetailModal')" style="display: block; width: fit-content; margin: 0 auto 20px auto;">◀ 返回茶會項目清單</div>
+            
+            <div class="image-container" style="width: 100%; max-height: 320px; overflow: hidden; border-radius: 12px; display: flex; justify-content: center; align-items: center; background: #050811;">
+                <img src="./webpic/生態友善輕食.png" alt="生態主題輕食設計概念" style="width: 100%; height: 100%; object-fit: cover;" onboarding="this.style.display='block';">
+            </div>
+
+            <span class="zone-tag tag-earth" style="background: rgba(57, 255, 14, 0.2); color: var(--accent-green); padding: 4px 14px; margin-top: 20px;">舌尖上的生物學</span>
+            <h2 style="color: #fff; margin-top: 15px; text-align: center;">「生態友善」主題輕食企劃</h2>
+            
+            <div class="detail-box" style="text-align: left; border-left-color: var(--accent-green); margin-top: 20px;">
+                <h4>🎨 輕食與飲品視覺設計概念：</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.8; margin-bottom: 15px;">
+                    • <strong>酪梨溫室開放三明治（Open Sandwich）：</strong>採用厚切歐式酸種麵包為基底，鋪上特調的森林綠滑順酪梨泥。上方巧手將新鮮酪梨片捲出如同「科博館植物園溫室穹頂」幾何結構的立體緞帶花，並綴以可食用的在地有機紫羅蘭與鮮黃小花，完美將溫室的多維生態縮影重構於盤中。<br>
+                    • <strong>彩虹低碳元氣植物盆：</strong>精選富含植物蛋白的紅藜麥與深綠羽衣甘藍，巧妙搭配象徵大地泥土的烤根莖作物（黃甜椒、紅蘿蔔、甜菜根），提供多層次的微觀土壤循環色彩感知。<br>
+                    • <strong>Eco-Brew 低碳微發光植物飲：</strong>盛裝於具極簡美學的透明玻璃瓶內，萃取熱帶雨林天然苔蘚與草本植物精華，調製出帶著清澈螢光藍綠色澤的沉浸式冰飲，呼應溫室水池的生物發光現象。
+                </p>
+
+                <h4>🌱 環保低碳理念：</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.7; margin: 0;">
+                    所有食材皆嚴選中台灣「零路殺、友善石虎農作」之在地低碳食材。茶會現場完全不使用任何一次性塑料餐具，餐點承裝容器均由可完全生物降解的植物纖維製成，讓每位嘉賓在享受美味的同時，實踐對大地根系的溫柔防護。
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="wallDetailModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:650px;">
+            <span class="close-btn" onclick="closeProductModal('wallDetailModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('wallDetailModal')" style="display: block; width: fit-content; margin: 0 auto 20px auto;">◀ 返回茶會項目清單</div>
+            
+            <div class="image-container" style="width: 100%; max-width: 650px; max-height: 280px; overflow: hidden; border-radius: 12px; display: flex; justify-content: center; align-items: center; background: #050811;">
+                <img src="./webpic/多維度.png" alt="多維度視角投影牆現場" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none';">
+            </div>
+
+            <span class="zone-tag tag-sky" style="background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 4px 14px; margin-top: 20px;">跨維度共時沉浸</span>
+            <h2 style="color: #fff; margin-top: 15px; text-align: center;">多維度視角切換投影牆</h2>
+            
+            <div class="detail-box" style="text-align: left; border-left-color: var(--accent-blue); margin-top: 20px;">
+                <h4>✨ 亮點 1：打破孤獨！全場共享的超狂「上帝視角」</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.8; margin-bottom: 20px;">
+                    以前看別人玩 VR，旁邊的人只能盯著操作者傻笑，完全不知道他在看什麼嗎？茶會現場特別架設了寬達 8 公尺的超巨型發光 LED 牆！我們運用即時連線技術，把場內玩家在頭顯裡看到的驚艷畫面，完美同步「放大」呈現在所有人眼前。不管你是正在排隊、享用輕食還是聊天社交，都能一起分享這份震撼！
+                </p>
+
+                <h4>💡 亮點 2：超酷發光特效！捕捉看不見的「動物超能力」</h4>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.8; margin: 0;">
+                    這面大螢幕可不只是普通的鏡像畫面，它還會偷偷幫你加上神奇的「特異功能特效」！<br>
+                    • 當操作者化身為【大冠鷲】在鳳凰谷高空翱翔時，牆面上會即時噴發出發光的流體粒子線條，讓全場肉眼就能看到操控引力與風向的氣流軌跡。<br>
+                    • 當他潛入深海變身【海豚】時，大螢幕則會瞬間切換成充滿賽博龐克感的螢光霓虹聲納光譜。我們把動物那些人類看不見、聽不到的無形感知，全部實體視覺化，帶大家用全新的維度重構地球！
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toteModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('toteModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('toteModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/bag.png" alt="UV Tote Bag Canvas Concept">
+            </div>
+            <h3>UV 感光變色帆布袋</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$480 - $580 TWD</p>
+            <p>※ 圖示為設計觀念概念圖。當商品攜帶至戶外，隱藏的螢光幾何光柵將隨感光即時變色。</p>
+        </div>
+    </div>
+
+    <div id="coasterModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('coasterModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('coasterModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/cup.png" alt="Hydrophobic Coaster Art Concept">
+            </div>
+            <h3>疏水塗層「水珠」杯墊</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$199 - $250 TWD</p>
+            <p>※ 水滴滴落表面時將形成完美荷葉凝聚球狀滾動，展現自然防潑水結構原理。</p>
+        </div>
+    </div>
+
+    <div id="stoneModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('stoneModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('stoneModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/stone.png" alt="Diffuser Stone Concept">
+            </div>
+            <h3>環境作品結合環保擴香石</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$300 TWD</p>
+            <p>※ 幾何礦石外型，浸潤特調海洋苔蘚與泥土深林香氣，達成無形感官實體化。</p>
+        </div>
+    </div>
+
+    <div id="animalModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('animalModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('animalModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/animal.png" alt="3D Printed Animal Model">
+            </div>
+            <h3>3D列印生態小動物模型</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$100 TWD</p>
+            <p>※ 利用可完全生物降解的 PLA 環保材料進行高精度列印，逼真還原展中明星物種。</p>
+        </div>
+    </div>
+
+    <div id="stickerModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('stickerModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('stickerModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/card.png" alt="WebAR EasyCard Concept">
+            </div>
+            <h3>AR 複眼濾鏡悠遊卡貼</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$120 - $150 TWD</p>
+            <p>※ 內嵌高精度光學辨識碼，手機一掃即可於瀏覽器啟動 WebAR 動物動態濾鏡。</p>
+        </div>
+    </div>
+
+    <div id="puttyModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('puttyModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('puttyModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/clow.png" alt="Magic Shift Putty Theme">
+            </div>
+            <h3>「感官變色」神奇黏土</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$50 - $80 TWD</p>
+            <p>※ 感應手部溫度或紫外光照隨即變換光譜色彩，將抽象的光感知具體化。</p>
+        </div>
+    </div>
+
+    <div id="holderModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('holderModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('holderModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/phone.png" alt="Gecko Phone Holder Base">
+            </div>
+            <h3>壁虎「奈米吸附」手機支架</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$450 - $550 TWD</p>
+            <p>※ 模擬壁虎趾墊的剛毛排列原理，不需黏膠即可強力吸附任意光滑平面。</p>
+        </div>
+    </div>
+
+    <div id="clothModal" class="modal sub-modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeProductModal('clothModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('clothModal')">◀ 返回商品清單</div>
+            <div class="image-container">
+                <img src="./webpic/glass.png" alt="Microfiber Lens Cloth Pattern">
+            </div>
+            <h3>複眼擦拭布：微纖維「鏡片守護者」</h3>
+            <p style="color:#fff; font-weight:bold; margin-top:10px;">預計定價：$89 - $129 TWD</p>
+            <p>※ 布面滿版印刷萬花筒風格的「複眼幾何圖形」。使用高階超細纖維，最適合 VR 玩家用來擦拭頭顯鏡片、日常眼鏡或筆電螢幕。</p>
+        </div>
+    </div>
+
+
+    <div id="workshopModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('workshopModal')">&times;</span>
+            <span class="zone-tag tag-earth">教育推廣</span>
+            <h2>🎨 假日限定：親子手作生態工作坊</h2>
+            <p style="color:#a0aec0; margin-bottom:30px;">利用週末下午在植物園交誼空間舉辦，將抽象的生物科技轉化為摸得到的實體創作。</p>
+            <p style="color:var(--accent-blue); font-size:0.9rem; margin-bottom:20px;">💡 點擊下方工作坊卡片，即可解鎖超詳細活動流程與詳情頁面。</p>
+            
+            <div class="workshop-grid">
+                <div class="workshop-card" onclick="openModal('helmetDetailModal')">
+                    <div class="workshop-meta-tag">材料包折抵</div>
+                    <h4>「大自然的天之眼」紙結構生物頭盔 DIY</h4>
+                    <p><strong>活動方式：</strong>提供預先裁切好的環保厚紙板模組。小朋友在講師帶領下，可以親手彩繪並拼貼出屬於自己的「貓頭鷹」或「蜻蜓」巨型立體面具。</p>
+                    <p style="color: var(--accent-green); font-size:0.9rem;">做完後可以立刻戴著面具去排隊體驗《In the Eyes of the Animal》，回家也是最酷的生態紀念品！</p>
+                </div>
+
+                <div class="workshop-card" onclick="openModal('kaleidoscopeDetailModal')">
+                    <div class="workshop-meta-tag">$40 - $60 TWD</div>
+                    <h4>昆蟲複眼 DIY 萬花筒</h4>
+                    <p><strong>活動方式：</strong>利用多稜鏡片與高密度透明幾何吸管切面，組裝在環保紙筒內。讓孩子親手組裝鏡片。</p>
+                    <p style="color: var(--accent-blue); font-size:0.9rem;">教育價值：讓小朋友透過萬花筒觀察植物園的植物，親身理解昆蟲複眼「動態敏感、形狀碎裂」的特殊視覺特徵。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="helmetDetailModal" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('helmetDetailModal')">&times;</span>
+            <div class="back-btn" onclick="closeModal('helmetDetailModal')">◀ 返回工作坊清單</div>
+            <span class="zone-tag tag-sky">空中視角延伸</span>
+            <h2>🦅 「大自然的天之眼」紙結構生物頭盔 —— 活動詳情</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/mask.jpg" alt="翱翔雪山示意圖">
+            </div>
+
+            <div class="detail-box">
+                <div class="detail-meta">
+                    <span>適合年齡：4 - 12 歲親子家庭</span>
+                    <span>每場時長：40 分鐘</span>
+                    <span>場次時間：每週校、日 14:00 / 16:00</span>
+                </div>
+                <h4>📋 詳細活動流程：</h4>
+                <ul>
+                    <li><strong>第一階段（10 分鐘）物種感官導聆：</strong>由專業講師介紹貓頭鷹與蜻蜓的生存棲地，以及牠們千萬年來的「飛行演化史」與獨切視覺結構。</li>
+                    <li><strong>第二階段（25 分鐘）結構組裝與數位彩繪：</strong>發放預先高精準裁切好的環保厚紙板模組，小朋友將親手折疊、拼貼出具備立體幾何美學的巨型生物面具，並塗上象徵「生物發光」的螢光發光顏料。</li>
+                    <li><strong>第三階段（5 分鐘）具身共感連結：</strong>戴上親手完成的立體頭盔，集體前往排隊體驗《In the Eyes of the Animal》，將實體創作與虛擬複眼世界完美交織。</li>
+                </ul>
+                <h4 style="margin-top:20px; color:var(--accent-green);">🌱 生態保育教育目標：</h4>
+                <p>藉由將面具實體化的過程，讓孩子建立「角色扮演」的具身自覺。當孩子戴上面具，他們將化身為「空中演化見證者」，從情感層面建立對鳥類與昆蟲棲地保護的責任感。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="kaleidoscopeDetailModal" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('kaleidoscopeDetailModal')">&times;</span>
+            <div class="back-btn" onclick="closeModal('kaleidoscopeDetailModal')">◀ 返回工作坊清單</div>
+            <span class="zone-tag tag-earth">微觀光學延伸</span>
+            <h2>🍄 昆蟲複眼 DIY 萬花筒 —— 活動詳情</h2>
+
+            <div class="image-container">
+                <img src="./webpic/萬花筒DIY.png" alt="翱翔雪山示意圖">
+            </div>
+
+            <div class="detail-box">
+                <div class="detail-meta">
+                    <span>適合年齡：6 歲以上或成人愛好者</span>
+                    <span>每場時長：30 分鐘</span>
+                    <span>場次時間：每週校、日 15:00 / 17:00</span>
+                </div>
+                <h4>📋 詳細活動流程：</h4>
+                <ul>
+                    <li><strong>第一階段（5 分鐘）科學原理破題：</strong>打破傳統誤解——昆蟲的複眼並非看到無數個「完整重複的畫面」，而是由數萬個小眼組成、如同數位馬賽克般拼湊的「光點世界」。</li>
+                    <li><strong>第二階段（20 分鐘）光學多稜鏡組裝：</strong>利用多稜鏡片與高密度透明幾何吸管切面進行微觀密鋪，將特製的多稜鏡片精密卡入環保紙筒結構中，打造出一款不需要任何電子螢幕就能完全模擬昆蟲光學特徵的萬花筒。</li>
+                    <li><strong>第三階段（5 分鐘）實地微觀觀測：</strong>帶領學員走到展場旁的科博館植物園，透過萬花筒觀察繁茂的熱帶植物，直觀體驗昆蟲如何在動態中捕捉震動與光影變換。</li>
+                </ul>
+                <h4 style="margin-top:20px; color:var(--accent-blue);">🔬 光學與保育科普核心：</h4>
+                <p>本課程旨在介紹昆蟲高度發達的「動態敏感度」。昆蟲雖然看不清精細的靜止形狀，幕對光影閃爍與移動極其敏銳。透過親手組裝，讓大眾消弭對「害蟲」的偏見，轉而從生物工程的角度欣賞地表微小生物的演化智慧。</p>
+            </div>
+        </div>
+    </div>
+    <div id="trafficModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('trafficModal')">&times;</span>
+            <span class="zone-tag tag-sky">展覽地點</span>
+            <h2>🚗 展覽地點與交通指引</h2>
+            
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-blue);">
+                <h3>📍 展出地點</h3>
+                <p><strong>國立自然科學博物館（台中科博館）</strong><br>
+                地址：404023 台中市北區館前路1號</p>
+                <p style="color: var(--accent-green);"><strong>💡 策展團隊溫馨提示：</strong>本次影展採取「垂直生態位動線」設計。觀眾購票或線上預約後，請統一前往<strong>「科博館植物園特展室大門前（接待衛教區）」</strong>集合報到並領取物種卡，切勿直接前往個別展區，以免錯過沉浸式引導喔！</p>
+            </div>
+
+            <div class="traffic-map-section">
+                <h4 style="margin-top:0; color:#fff; font-size:1.1rem; margin-bottom:15px;">🌐 周邊大眾運輸工具與停車資訊</h4>
+                
+                <div class="traffic-filter-bar">
+                    <button class="filter-btn active" data-target="all">📍 全部</button>
+                    <button class="filter-btn" data-target="bus">🚌 公車</button>
+                    <button class="filter-btn" data-target="ubike">🚲 YouBike</button>
+                    <button class="filter-btn" data-target="parking">🅿️ 停車場</button>
+                </div>
+
+                <div class="traffic-map-container">
+                    <div class="mock-map-bg"></div>
+                    
+                    <div class="map-road road-tw"></div>
+                    <div class="map-road road-bl"></div>
+                    <div class="map-road road-jh"></div>
+
+                    <div class="map-marker marker-center m-center">
+                        🏛️
+                        <div class="marker-tooltip">國立自然科學博物館 (展覽主會場)</div>
+                    </div>
+
+                    <div class="map-marker marker-bus m-bus-1" data-type="bus">
+                        🚌
+                        <div class="marker-tooltip">健行路站 (11, 70, 77路公車)</div>
+                    </div>
+                    <div class="map-marker marker-bus m-bus-2" data-type="bus">
+                        🚌
+                        <div class="marker-tooltip">植物園站 (159高鐵快捷公車)</div>
+                    </div>
+                    <div class="map-marker marker-bus m-bus-3" data-type="bus">
+                        🚌
+                        <div class="marker-tooltip">科博館專用道站 (300-308號公車)</div>
+                    </div>
+
+                    <div class="map-marker marker-ubike m-ubike-1" data-type="ubike">
+                        🚲
+                        <div class="marker-tooltip">YouBike 2.0 科博館植物園站</div>
+                    </div>
+                    <div class="map-marker marker-ubike m-ubike-2" data-type="ubike">
+                        🚲
+                        <div class="marker-tooltip">YouBike 2.0 臺灣大道民權路口</div>
+                    </div>
+
+                    <div class="map-marker marker-parking m-park-1" data-type="parking">
+                        🅿️
+                        <div class="marker-tooltip">博館路地下停車場 (計時收費)</div>
+                    </div>
+                    <div class="map-marker marker-parking m-park-2" data-type="parking">
+                        🅿️
+                        <div class="marker-tooltip">植物園西屯路停車場 (離集合點最近)</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="detail-box" style="border-left-color: var(--accent-purple);">
+                <h3>🚇 大眾運輸方式</h3>
+                
+                <h4 class="traffic-sub-title">🚌 高鐵轉乘公車（直達博館）</h4>
+                <ul class="traffic-list">
+                    <li>於高鐵台中站下車，至客運轉運層搭乘 <strong>高鐵快捷公車 159 號</strong>（高鐵台中站-中國醫藥大學-台中公園）。</li>
+                    <li>請於 <strong>「科學博物館-植物園」站</strong> 下車，步行約 2 分鐘即可抵達集合點。</li>
+                </ul>
+
+                <h4 class="traffic-sub-title">🚆 台鐵/客運轉乘（優化公車專用道）</h4>
+                <ul class="traffic-list">
+                    <li><strong>台中火車站出站：</strong>搭乘 300、301、302、303、304、305、306、307、308 號公車。</li>
+                    <li><strong>朝馬客運站出站：</strong>搭乘 300、301、302、305、306 號公車。</li>
+                    <li>請統一於 <strong>「科博館」站（臺灣大道專用道）</strong> 下車，沿著館前路林蔭大道步行約 5 分鐘進入園區。</li>
+                </ul>
+
+                <h4 class="traffic-sub-title">🚊 台中捷運 (MRT)</h4>
+                <ul class="traffic-list">
+                    <li>搭乘台中捷運綠線至 <strong>「市政府」站</strong> 出站。</li>
+                    <li>轉乘優化公車專用道（臺灣大道公車）往火車站方向，於 <strong>「科博館」站</strong> 下車即達。</li>
+                </ul>
+            </div>
+
+            <div class="detail-box" style="border-left-color: var(--accent-green);">
+                <h3>🚘 自行開車與停車指南</h3>
+                <h4 class="traffic-sub-title">🗺️ 路線導引</h4>
+                <ul class="traffic-list">
+                    <li><strong>國道1號（中山高）：</strong>台中交流道(178K)下 ➔ 往台中市區方向（臺灣大道三段）➔ 直行至臺灣大道四段與館前路口左轉。</li>
+                    <li><strong>中投公路（台63線）：</strong>五權南路出口下 ➔ 沿五權路直行 ➔ 中清路口左轉 ➔ 健行路口左轉即抵達科博館植物園。</li>
+                </ul>
+
+                <h4 class="traffic-sub-title">🅿️ 特約/周邊停車場（依靠近集合點排序）</h4>
+                <ul class="traffic-list">
+                    <li><strong>植物園停車場（最推薦）：</strong>位於西屯路段，距離本次影展報到集合點最近。</li>
+                    <li><strong>博館路地下停車場：</strong>位於生命科學廳旁，車位較多，可經由館內地下通道或地面步道步行至植物園。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="animalEyesDetailModal" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('animalEyesDetailModal')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('animalEyesDetailModal')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-sky">天之眼 ‧ 精選作品</span>
+            <h2>🦋 《In the Eyes of the Animal》詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/inTheEyesofTheAnimals.png" alt="In the Eyes of the Animal 劇照" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-blue);">
+                <h3>🎬 關於本作品</h3>
+                <p>《In the eyes of the animal》透過深度沉浸式虛擬實境體驗，使用者化身為各種森林物種，展現一個人類不熟悉的奇妙世界。使用者透過體驗不同生物——蚊子、蜻蜓、青蛙，最終是貓頭鷹——的視覺和感官視角，探索這些動物如何感知環境並與之互動。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-blue); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-blue); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-purple); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);">
+                        <img src="./webpic/InTheEyes ar.png" alt="MLF 團隊" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Marshmallow Laser Feast (MLF)</h4>
+                        <span style="font-size: 0.75rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-weight: bold;">英國頂尖新媒體與沉浸式藝術巨頭</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            國際享譽盛名的藝術團隊。他們利用光達掃描 (LiDAR)與360度無人機，將現實森林重構成完全由**幾何點雲**組成的虛擬秘境，科學且藝術地展現蚊子、青蛙與貓頭鷹的互動視角。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>蚊子與蜻蜓的微觀複眼：</strong>體驗者將看見色彩極度飽和、由無數光點組成的複眼視角。化身為微小飛行昆蟲，對任何微小的移動與環境光影產生強烈的視覺回饋。</li>
+                    <li style="margin-bottom: 10px;"><strong>青蛙與貓頭鷹的聲學空間：</strong>不僅是視覺，作品的空間音效設計（Spatial Audio）極為出色。當化身青蛙時，地面的震動與水波聲將被放大；最終切換為貓頭鷹時，聽覺將轉向捕捉遠處樹冠層的細微聲響。</li>
+                    <li><strong>Subpac 體感背包連動：</strong>本展特別引進穿戴式重低音體感背包。當您在虛擬世界中振翅、跳躍或隨物種切換時，脊椎將同步感受到對應的物理震動，達成 100% 的具身沉浸。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Bee" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Bee')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Bee')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-sky">天之眼 ‧ 精選作品</span>
+            <h2>🐝 《Bee Simulator VR》（蜜蜂模擬器VR版）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/bee.png" alt="bee" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-blue);">
+                <h3>🎬 關於本作品</h3>
+                <p>體驗蜜蜂的生活！探索洋溢著生命之樂的世界，在這裡收集花粉，對抗危險的黃蜂，並拯救你的蜂巢。在三種遊戲模式中與其他人一起玩，包括合作模式並以分割畫面進行玩家對戰。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-blue); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-blue); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-purple); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);">
+                        <img src="./webpic/bee ar.png" alt="Varsav Game Studios" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Varsav Game Studios</h4>
+                        <span style="font-size: 0.75rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-weight: bold;">波蘭獨立遊戲與動物機制創意工作室</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            這家華沙的工作室專注於將「野生動物行為學」轉化為核心互動機制。他們的藝術團隊深入研究蜜蜂複眼色彩與行為，以明亮、充滿生命張力的色彩美學，將採集花粉與保護蜂巢的日常打造成兼具保育反思的作品。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>第一人稱蜜蜂感官：</strong>化身為辛勤的工蜂，透過微觀視角看見由紫外線指引的花粉路徑，親身模擬昆蟲在花叢間採蜜與飛行的獨特視覺感受。</li>
+                    <li style="margin-bottom: 10px;"><strong>守護蜂巢的戰鬥與多元模式：</strong>面對危險黃蜂與人類開發的威脅，玩家必須奮力對抗外敵、拯救家園。作品更支援合作模式與分割畫面對戰，能與朋友一同在微觀世界中並肩作戰。</li>
+                    <li><strong>寓教於樂的生態保育核心：</strong>透過輕鬆有趣的遊戲化互動，將大眾習以為常的自然定律轉化為關乎物種生存的關鍵賽程，讓觀眾在歡樂的體驗中建立保護生態平衡與關注蜜蜂危機的責任感。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Eagle" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Eagle')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Eagle')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-sky">天之眼 ‧ 精選作品</span>
+            <h2>🦅 《Eagle Mounted Camera To Show Effect of Climate Change on Alps Glacier Reduction》詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/eagle.png" alt="eagle" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-blue);">
+                <h3>🎬 關於本作品</h3>
+                <p>俯瞰山脈是人類跨越世紀、最壯麗的飛行夢想。過去，我們只能在海拔數千公尺之下，遙望阿爾卑斯山的白雪皚皚。現在，透過白尾海雕 Victor 的真實視角，我們將帶您衝破雲霄，以銳利的鷹眼直擊冰川的真實脈動。這不只是一場飛行，更是一次與大自然的無聲對話。透過 Victor 背上的 360 度攝影鏡頭，您將化身為天空的霸主，在壯闊的群山之間滑翔，見證氣候變遷下冰川消逝的震撼瞬間。請屏住呼吸，跟著 Victor 展開雙翼，感受氣流在耳邊嘶吼，開啟這場前所未有的「守護之翼」體驗吧！</p>
+            </div>
+            
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-blue); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-blue); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-purple); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);">
+                        <img src="./webpic/eagle ar.png" alt="Freedom Conservation" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Jacques-Olivier Travers & Freedom Conservation</h4>
+                        <span style="font-size: 0.75rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-weight: bold;">環境運動家、猛禽馴養師與國際保育組織</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            這是一場行動藝術與環境科學的壯烈結合。Jacques-Olivier 突破性地將 360 度全景鏡頭固定於海雕「維克多 (Victor)」背上。大自然與老鷹成為了核心藝術家，團隊則作為引導者，以第一視角直擊氣候變遷下阿爾卑斯山冰川消逝的震撼畫面。
+                        </p>
+                    </div>
+                </div>
+            </details>
+
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>白尾海雕的真實第一視角：</strong>捨棄 3D 動畫，本作採用安裝於真實老鷹 Victor 背上的 360 度特製攝影機，帶給您 100% 真實、毫無死角的阿爾卑斯山脈高空飛行體驗。</li>
+                    <li style="margin-bottom: 10px;"><strong>直擊冰川消融的殘酷現實：</strong>跟隨天空霸主的滑翔軌跡，以史無前例的壯闊高度俯瞰白朗峰周邊地貌，將無形的「全球暖化」數據化為眼前冰川退縮的強烈視覺震撼。</li>
+                    <li><strong>高空風切與物理體感模擬：</strong>配合現場特別設置的實體風動特效與半懸吊裝置，當老鷹俯衝或盤旋時，您將真實感受到高空寒風的嘶吼與氣流的變化，達成視覺與觸覺的極致共感。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Bird" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Bird')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Bird')">◀ 返回展區清單</div>
+            <span class="zone-tag tag-sky">天之眼 ‧ 精選作品</span>
+            <h2>🦅 《擬鳥》詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/images.jpg" alt="bird" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-blue);">
+                <h3>🎬 關於本作品</h3>
+                <p>飛行是潛藏於人類心底最深處、最久遠的渴望之一。過去我們只能在腦海中想像鳥類在飛行時的感覺。現在透過 VR 擬鳥互動體驗系統，讓大家以鳥的視角體驗在天空翱翔的感受，透過【它】，讓您化身為大冠鷲，在融合現實與虛幻中翱翔鳳凰谷鳥園生態園區，體驗不可思議的一切。請張開你的雙手如同揮動翅膀一樣，開始體驗前所未有的飛行感吧！</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-blue); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-blue); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-green); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/擬鳥ar.png" alt="科博館團隊" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">國立自然科學博物館 鳳凰谷鳥園團隊</h4>
+                        <span style="font-size: 0.75rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-weight: bold;">台灣數位策展與在地科技藝術工程團隊</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            由國立自然科學博物館主導，聯合數位技術團隊，將台灣特有亞種大冠鷲的滑翔與氣流盤旋習性完全數位化。創作者結合了 VR 模擬與動態體感互動系統，讓觀眾張開雙臂如揮動雙翼，將科普知識轉化為身體感知的行為藝術。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>大冠鷲第一人稱視野：</strong>擺脫人類的地表重力限制，化身為台灣指標性珍貴猛禽「大冠鷲」，以 360 度鳥瞰視角穿梭於山林峽谷與樹冠層之間，俯瞰氣勢磅礡的自然生態。</li>
+                    <li style="margin-bottom: 10px;"><strong>張開雙手揮翼的仿生體感互動：</strong>拋棄傳統的按鈕搖桿，體驗者必須在實體空間中張開雙手，如同真正揮動翅膀一樣進行具身操作，透過手臂的揮舞與身體傾斜調整飛行姿態，帶來極具真實感的飛行回饋。</li>
+                    <li><strong>鳳凰谷鳥園的虛實融合奇蹟：</strong>作品精準重建了南投鳳凰谷鳥園生態園區的數位環境。在現實與虛幻交織的翱翔旅程中，將大眾潛藏心底最深處的飛行渴望完美具現化，深化對台灣本土猛禽與森林棲地保護的共感。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="Drop" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Drop')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Drop')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-water">水之息 ‧ 精選作品</span>
+            <h2>🐋 《Drop in the Ocean》（滄海一粟）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/Drop.jpg" alt="drop">
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-purple);">
+                <h3>🎬 關於本作品</h3>
+                <p>戴上VR眼鏡，帶你深入海底，騎乘水母，邂逅棱皮龜，與鯨鯊面對面。從微小浮游生物的視角出發，你將在令人驚嘆的虛擬實境中探索海洋，面對困擾世界海洋的塑膠污染危機，並了解保護海洋為何如此迫切。這段 10分鐘的體驗取材自奧斯卡獲獎微距攝影師彼得·帕克斯（Peter Parks）的攝影檔案，並由探險家菲利普·庫斯托（Philippe Cousteau）和阿什蘭·庫斯托（Ashlan Cousteau）兄弟配音，配樂則由金熊貓樂隊（Gold Panda）創作。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(157, 78, 221, 0.1); border: 1px solid var(--accent-purple); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-purple); margin-right: 8px;"></i> 🎨 查看創作者 / 雙作品聯合團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-purple); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-blue); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/drop ar.png" alt="Vision 3 工作室" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Vision 3 工作室</h4>
+                        <span style="font-size: 0.75rem; background: rgba(157, 78, 221, 0.15); color: var(--accent-purple); padding: 2px 8px; border-radius: 4px; font-weight: bold;">英國頂級沉浸式敘事與電影視覺特效團隊</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            曾參與《地心引力》等好萊塢大片視覺製作。本工作室在 《Drop in the Ocean》 中提煉微距攝影大師 Peter Parks 的珍稀檔案，融合 Gold Panda 迷幻配樂讓觀眾騎乘水母；同時在 《Critical Distance》 中利用前沿技術將無形的「虎鯨迴聲定位聲波」與「人類噪音污染」轉化為 MR 混合實境中肉眼可見、可觸摸的粒子流體特效，將頂級電影視覺工業完美融合於海洋保育。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>微觀浮游生物的極致視角：</strong>觀眾將縮小成數公分大的微型生命，騎乘在發光水母的背上，從非人類的微觀視野邂逅巨大的棱皮龜與鯨鯊，感受強烈的身體尺寸對比與視覺震撼。</li>
+                    <li style="margin-bottom: 10px;"><strong>奧斯卡級大師檔案與黃金陣容：</strong>這場 10 分鐘的數位感官旅程，核心畫面皆取材自奧斯卡獲獎微距攝影大師彼得·帕克斯（Peter Parks）的珍貴攝影檔案，具備極高的科學與美學價值。</li>
+                    <li style="margin-bottom: 10px;"><strong>探險家大師配音與療癒配樂：</strong>由知名海洋探險家菲利普·庫斯托與阿什蘭·庫斯托兄弟親自溫暖配音導聆，搭配金熊貓樂隊（Gold Panda）量身打造的電子編碼音樂，聽覺沉浸感十足。</li>
+                    <li><strong>直面全球海洋的塑膠危機：</strong>在唯美的海底探索中，作品將無形的環境毒素與微塑膠汙染轉化為赤裸的視覺衝擊，讓觀眾深切體會保護脆弱生態系統的迫切性。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Distance" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Distance')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Distance')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-water">水之息 ‧ 精選作品</span>
+            <h2>🐋 《Critical Distance》（關鍵距離）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/critical.png" alt="distance">
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-purple);">
+                <h3>🎬 關於本作品</h3>
+                <p>《Critical Distance》是一項AR體驗，講述了八歲的虎鯨琪琪（Kiki）和一群被稱為J群的南部定居虎鯨的故事。透過琪琪的視角，透過這項獨特而沉浸式的AR體驗讓觀眾可以與聲波互動並觸摸各種元素，從而了解迴聲定位、噪音污染以及這群極度瀕危的虎鯨在薩利甚海生存時所面臨的日常危險。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(157, 78, 221, 0.1); border: 1px solid var(--accent-purple); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-purple); margin-right: 8px;"></i> 🎨 查看創作者 / 雙作品聯合團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-purple); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-blue); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/drop ar.png" alt="Vision 3 工作室" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Vision 3 工作室</h4>
+                        <span style="font-size: 0.75rem; background: rgba(157, 78, 221, 0.15); color: var(--accent-purple); padding: 2px 8px; border-radius: 4px; font-weight: bold;">英國頂級沉浸式敘事與電影視覺特效團隊</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            曾參與《地心引力》等好萊塢大片視覺製作。本工作室在 《Drop in the Ocean》 中提煉微距攝影大師 Peter Parks 的珍稀檔案，融合 Gold Panda 迷幻配樂讓觀眾騎乘水母；同時在 《Critical Distance》 中利用前沿技術將無形的「虎鯨迴聲定位聲波」與「人類噪音污染」轉化為 MR 混合實境中肉眼可見、可觸摸的粒子流體特效，將頂級電影視覺工業完美融合於海洋保育。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>虎鯨琪琪的第一人稱視角：</strong>體驗者將透過八歲幼鯨「琪琪」的雙眼，與神祕的「J群」南部定居虎鯨家族一同暢游，近距離解鎖高智慧海洋哺乳動物的社會化依存關係。</li>
+                    <li style="margin-bottom: 10px;"><strong>將無形聲波「視覺化」與實體互動：</strong>利用尖端的混合實境技術，將原本肉眼不可見的「迴聲定位（Echolocation）」轉化為絢麗的動態光譜。觀眾能在空氣中與這些聲波波紋即時互動、甚至嘗試「觸摸」聲音元素。</li>
+                    <li><strong>直面極度瀕危的海洋噪音危機：</strong>作品揭示了薩利甚海（Salish Sea）日益嚴重的日常威脅。人類活動產生的巨大海洋噪音汙染，如何殘酷地干擾虎鯨的溝通與獵食，進而喚醒大眾對海洋環境保護的急迫意識。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+   <div id="Mars" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Mars')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Mars')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-water">水之息 ‧ 精選作品</span>
+            <h2>🐬 《Jupiter & Mars》（朱比特與瑪爾斯）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/Mars.png" alt="mars">
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-purple);">
+                <h3>🎬 關於本作品</h3>
+                <p>以未來人類消失之後的海底世界為舞台的解謎冒險遊戲。玩家將扮演名為「朱比特（Jupiter，木星）」的海豚，與 AI 操作的夥伴「瑪爾斯（Mars，火星）」在沉眠海底的遺棄文明遺跡中探索。為了拯救海洋生態，朱比特與瑪爾斯將在鯨魚長老等眾多海洋生物的協助下，齊心協力關閉造成汙染的工業設備。透過獨特的聲光效果，帶您體驗這個嶄新的「異世界」。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-blue); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-blue); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-purple); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);">
+                        <img src="./webpic/Mars ar.png" alt="Tigertron 工作室" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Tigertron 工作室</h4>
+                        <span style="font-size: 0.75rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-weight: bold;">美國生態使命感創意獨立遊戲工作室</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            由創意總監 James Mielke 創立。團隊將藝術風格定位於「賽博龐克」與「沉沒的人類文明遺跡」之間。他們將海豚主角的聲納定位與絢麗霓虹色彩完美結合，將嚴肅的海洋污染議題包裹在極具電子迷幻美學的嶄新世界中。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>海豚「聲納視覺」互動：</strong>完美模擬海豚在深海中的獨特感知方式。玩家需利用聲波脈衝照亮周遭黑暗環境，並與 AI 夥伴「瑪爾斯」合作解開古代人類文明遺留的機關謎題。</li>
+                    <li style="margin-bottom: 10px;"><strong>沉浸式末日水下奇景：</strong>在鮮豔奇幻的霓虹光影中，穿梭於被海水淹沒的未來城市與工業廢墟，感受大自然生態如何重新奪回人類遺跡的強烈視覺震撼。</li>
+                    <li><strong>修復海洋生態的具身使命：</strong>從被動的觀看者轉變為主動的拯救者。在充滿沉浸感的深海探索中，親手關閉危害海洋的殘留工業設備，以遊戲化的方式喚醒大眾對海洋廢棄物與工業汙染的反思。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Out" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Out')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Out')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-water">水之息 ‧ 精選作品</span>
+            <h2>🌊 《Out of the Blue》（意外驚喜）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/outoftheblue.png" alt="out" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-purple);">
+                <h3>🎬 關於本作品</h3>
+                <p>《Out of the Blue》是一部極具啟發性的 VR 短片電影。故事探索墨西哥卡波普爾莫（Cabo Pulmo）漁民社區中，8 歲男孩 Yerick 所繼承的豐厚「大自然遺產」。當社區面臨海洋資源枯竭的危機時，漁民們毅然決定放下漁網，轉變為堅定的海洋保護主義者。在經歷驚人的生態重生之後，Cabo Pulmo 海洋公園如今已成為整個地球海洋保育的希望燈塔。本片由法國知名導演 Sophie Ansel 執導，並曾於 SIGGRAPH Asia 展出，帶來深刻的生態反思。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-palette" style="color: var(--accent-blue); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-blue); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-purple); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/out ar.png" alt="Sophie Ansel" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Sophie Ansel (索菲·安塞爾)</h4>
+                        <span style="font-size: 0.75rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-weight: bold;">法國著名獨立記者、作家與 VR 電影導演</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            長期深入國際地緣及環境危機現場，擅長以極富情感的細膩視角進行紀實敘事。在本片中，她捨棄教條宣導，透過墨西哥 Cabo Pulmo 海洋公園漁村 8 歲小孩的清澈雙眼，捕捉海洋資源枯竭到全面重生的奇蹟，其鏡頭語言與立體收音在 **SIGGRAPH Asia** 展出時獲得極高評價。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>八歲孩童的純真視角：</strong>跟隨 8 歲當地孩童 Yerick 的視角潛入蔚藍深海，以在地原住民與下一代傳承者的最純粹眼光，感受大自然遺產的珍貴與脆弱。</li>
+                    <li style="margin-bottom: 10px;"><strong>見證海洋生態的奇蹟重生：</strong>透過沉浸式 360 度影像，親眼見證原本因過度捕撈而荒蕪的海底，如何因為人類的覺醒與保育，奇蹟般地恢復成充滿龐大魚群與鯊魚的「世界水族館」。</li>
+                    <li><strong>國際級 VR 紀實影像敘事：</strong>由法國導演 Sophie Ansel 執導，以極具情感張力的紀實手法，將這段屬於人類與海洋共存的真實希望故事，轉化為觸動全球觀眾的沉浸式體驗。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div id="Fungi" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Fungi')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Fungi')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-earth">地之脈 ‧ 精選作品</span>
+            <h2>🍄 《Fungi: The Web of Life》（菌絲網路的微觀脈動）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/fungi.png" alt="Fungi" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-green);">
+                <h3>🎬 關於本作品</h3>
+                <p>地球上絕大多數的生命，皆由一張我們才剛開始理解的龐大隱形網絡所連結。在植物與動物的世界之間，隱藏著另一個世界——真菌王國。從古老的塔斯馬尼亞塔金雨線，到中國雲南省的神祕荒野，一位英國生物學家在塔斯馬尼亞古老的塔金雨林中尋找一種罕見的藍色蘑菇，揭示了真菌非凡的能力。真菌或許能為人類的問題提供解決方案，而數以百萬計的真菌物種仍有待發現。讓我們一同探索如何運用真菌，來解決當今地球面臨的一些重大挑戰。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(57, 255, 14, 0.08); border: 1px solid var(--accent-green); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-flask-vial" style="color: var(--accent-green); margin-right: 8px;"></i> 🎨 查看創作者 / 大師團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-green); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-green); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/fungi ar.png" alt="Merlin Sheldrake" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Merlin Sheldrake (梅林·謝德雷克)</h4>
+                        <span style="font-size: 0.75rem; background: rgba(57, 255, 14, 0.15); color: var(--accent-green); padding: 2px 8px; border-radius: 4px; font-weight: bold;">靈魂人物 / 英國生物學家、熱帶生態學博士</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            身為暢銷書《真菌微宇宙》作者，他不僅是科學家，更是將生態學帶入藝術領域的跨界推手。在此作品中他攜手 **IMAX 專業團隊**，利用震撼的延時攝影將地下菌絲生長具象化，把枯燥學術知識轉化為高感官沉浸體驗。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>微觀網絡的視覺化表現：</strong>透過高精度 3D 粒子系統與動態生長節點技術，將平常肉眼無法看見的地下菌絲網絡、植物間傳輸養分與化學訊號的「對話」過程完美藝術化。</li>
+                    <li style="margin-bottom: 10px;"><strong>跨越洲際的尋菇紀實：</strong>跟隨英國生物學家的視角，從塔斯馬尼亞的塔金雨林一路追尋到中國雲南的深山秘境，親眼見證珍稀藍色蘑菇的非凡演化智慧。</li>
+                    <li><strong>重構大地的生態共感：</strong>影片擺脫人類中心視角，帶領觀眾躺下、放低姿態，從地底深處審視維持數萬年的土壤循環系統，直觀體會真菌多樣性對於解決當今地球面臨之氣候與環境挑戰的關鍵作用。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Metamorphosis" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Metamorphosis')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Metamorphosis')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-earth">地之脈 ‧ 精選作品</span>
+            <h2>🪲 《Metamorphosis VR》（變形記）詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/meta2.png" alt="metamorphosis" >
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-green);">
+                <h3>🎬 關於本作品</h3>
+                <p>Black Sun Productions 出品的《變形記 VR》（Metamorphosis VR）講述了格雷戈爾·薩姆沙的冒險故事。他原本是人類，卻變成了一隻昆蟲──確切地說是一隻蟑螂。他必須在一個龐大的、與人類大小相當的世界中穿梭，這裡的日常物品都被賦予了昆蟲的功能。為了幫助朋友並恢復人形，他必須解開謎題、克服障礙，並與其他昆蟲互動。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(57, 255, 14, 0.08); border: 1px solid var(--accent-green); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-book-open" style="color: var(--accent-green); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-green); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-green); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/Metamorphosis ar.png" alt="Mika Johnson" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Mika Johnson & Black Sun Productions</h4>
+                        <span style="font-size: 0.75rem; background: rgba(57, 255, 14, 0.15); color: var(--accent-green); padding: 2px 8px; border-radius: 4px; font-weight: bold;">跨領域導演與獨立數位藝術團隊</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            導演 Mika Johnson 專注於將虛擬實境與經典文學、歷史記憶進行實驗性結合。他帶領團隊利用精細的空間建模與荒謬的尺度設計，成功將卡夫卡筆下的昆蟲功能具象化，讓體驗者以蟑螂視角重新審視人類日常。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>蟑螂視角的微觀深淵：</strong>化身為昆蟲，在原本熟悉卻變得無比巨大、宛如深淵的人類房間中穿梭，完美重現「微觀生物仰望巨大文明」的強烈視覺落差。</li>
+                    <li style="margin-bottom: 10px;"><strong>昆蟲專屬的立體位移：</strong>體驗打破人類重力限制的空間感知。您將解鎖昆蟲的特殊感官與功能，在家具的縫隙與牆壁之間尋找隱藏的攀爬路線與線索。</li>
+                    <li><strong>經典文學的沉浸式解謎：</strong>結合卡夫卡《變形記》的超現實敘事，在解開謎題、克服環境障礙並與其他昆蟲互動的過程中，展開一場為了拯救朋友並試圖恢復人形的荒誕冒險。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Hsuan" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Hsuan')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Hsuan')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-earth">地之脈 ‧ 精選作品</span>
+            <h2>🐾 玄奘大學《虛擬實境沉浸體驗》親臨動物保育現場</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/meta.png" alt="Hsuan">
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-green);">
+                <h3>🎬 關於本作品</h3>
+                <p>戴上VR眼鏡，化身瀕危動物「石虎」。觀眾必須蹲下來，降低自身高度，模擬石虎視角所看出去的世界；當手在搖動時，便代表著我們正在行走。作品細緻呈現石虎晝伏夜出的習性，在四周只剩蟲鳴鳥叫的黑夜裡，牠悄悄接近雞舍尋找食物，沒想到下一秒卻誤踩捕獸夾。幸好，最後幸運地被送進醫院療傷。透過本作品，帶領大眾深度體會當一隻野生動物危機四伏的生存處境。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(57, 255, 14, 0.08); border: 1px solid var(--accent-green); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-graduation-cap" style="color: var(--accent-green); margin-right: 8px;"></i> 🎨 查看創作者 / 製作團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-green); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-green); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/college.png" alt="玄奘大學團隊" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">玄奘大學 師生聯合研發團隊</h4>
+                        <span style="font-size: 0.75rem; background: rgba(57, 255, 14, 0.15); color: var(--accent-green); padding: 2px 8px; border-radius: 4px; font-weight: bold;">應用日語學系、大眾傳播學系與 AI 體驗中心</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            台灣在地學術界與野生動物保育跨界結合的行動創作者。團隊透過與環境專家緊密協作，以第一人稱視角、動態體感捕捉，將瀕危石虎在雞舍、捕獸夾與醫院療傷的危機關卡數位化，成功轉化為高度社會共情的行為敘事。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>石虎第一人稱低視角：</strong>體驗者必須在實體空間中蹲下身軀，藉此降低視野高度，逼真模擬石虎在草叢與林地間穿梭時、對地表環境的獨特感知。</li>
+                    <li style="margin-bottom: 10px;"><strong>手部擺動的具身行走機制：</strong>擺脫傳統搖桿操控，作品採用更具身體共感的互動設計，透過搖動雙手來即時回饋物種在夜間行進、潛伏時的行走步態。</li>
+                    <li><strong>危機四伏的保育情緒張力：</strong>從黑夜中寧靜的蟲鳴鳥叫，到突如其來的捕獸夾夾傷，再到被送往動物醫院療傷，以高張力的劇情起伏引發觀眾情感共鳴，進而關注路殺與不當陷阱對台灣本土濒危猛獸的生態危害。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="Japan" class="modal sub-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeProductModal('Japan')">&times;</span>
+            <div class="back-btn" onclick="closeProductModal('Japan')">◀ 返回展區清單</div>
+            
+            <span class="zone-tag tag-earth">地之脈 ‧ 精選作品</span>
+            <h2>🦌 日本東急度假村《AniMallook》動物視角森林探險 詳細介紹</h2>
+            
+            <div class="image-container">
+                <img src="./webpic/animalook.png" alt="animal">
+            </div>
+
+            <div class="field-intro-box" style="border-left: 4px solid var(--accent-green);">
+                <h3>🎬 關於本作品</h3>
+                <p>你有想過，從鹿的眼睛看出去的森林，是什麼顏色的嗎？跳脫人類的視角，走進 STYLY 打造的沉浸式 VR 世界《AnimaLOOK!!》。戴上頭顯，這一次，你將化身森林裡的野生動物，在樹影間穿梭、在溪流邊佇立。不再是旁觀者，而是生態系統的一部分。這不僅是一場沉浸式的感官旅行，更是一場關於生命的深刻對話。當你用牠們的眼睛觀察自然，你會發現，保護環境，從來不只是口號，而是每一位地球公民的責任。</p>
+            </div>
+
+            <details style="width: 100%; margin-bottom: 25px;">
+                <summary style="list-style: none; outline: none; cursor: pointer; padding: 12px 20px; background: rgba(57, 255, 14, 0.08); border: 1px solid var(--accent-green); border-radius: 8px; color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+                    <span><i class="fa-solid fa-cube" style="color: var(--accent-green); margin-right: 8px;"></i> 🎨 查看創作者 / 藝術家團隊介紹</span>
+                    <span class="toggle-icon" style="color: var(--accent-green); transition: transform 0.3s;">▼</span>
+                </summary>
+                
+                <div class="detail-box" style="margin-top: 10px; border-left-color: var(--accent-green); background: rgba(5, 8, 17, 0.8); display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-green); overflow: hidden; flex-shrink: 0; box-shadow: 0 0 15px rgba(57, 255, 14, 0.3);">
+                        <img src="./webpic/animallook ar.png" alt="Psychic VR Lab" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <h4 style="margin: 0 0 5px 0; color: #fff;">Psychic VR Lab (STYLY 平台)</h4>
+                        <span style="font-size: 0.75rem; background: rgba(57, 255, 14, 0.15); color: var(--accent-green); padding: 2px 8px; border-radius: 4px; font-weight: bold;">日本 XR 空間運算創意平台藝術家團隊</span>
+                        <p style="margin: 8px 0 0 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                            STYLY 是日本極具代表性的 XR 創意媒介平台。其背後的藝術團隊擅長利用空間運算技術打破人類既有光譜，透過科學性的色彩編碼重現森林野生鹿的真實視覺，是日本將生態意識融入生活與觀光的數位藝術先驅。
+                        </p>
+                    </div>
+                </div>
+            </details>
+            
+            <div style="margin-top: 25px; padding: 0 10px;">
+                <h4 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 15px;">🌟 獨家感官體驗亮點</h4>
+                <ul style="color: #a0aec0; line-height: 1.8; font-size: 1.05rem;">
+                    <li style="margin-bottom: 10px;"><strong>非人類色彩光譜視野：</strong>帶領觀眾一窺「鹿」等森林野生動物的獨特視覺色調，親身解密非人類物種眼中的大自然色彩，徹底顛覆習以為常的視覺經驗。</li>
+                    <li style="margin-bottom: 10px;"><strong>STYLY 虛擬生態空間穿梭：</strong>走進由 STYLY 技術精心構築的沉浸式虛擬自然界，流暢地穿梭於林間樹影與溪流邊，從單純的展演旁觀者化身為生態系統的實體成員。</li>
+                    <li><strong>地球公民的環境共感：</strong>透過動物雙眼的微觀觀測，將抽象的環保口號轉化為深刻的感官震撼與情感共鳴，深刻體會每位地球公民對於棲地守護的實體責任。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 感官複眼 XR 策展團隊。All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                if(!event.target.classList.contains('sub-modal')) {
+                    document.body.style.overflow = "auto";
+                }
+            }
+        }
+        // 🌟 新增：滑鼠移入右側字卡時，讓左側地圖對應圓點發光的反向連動邏輯
+        function highlightMarker(markerClass) {
+            const marker = document.querySelector(markerClass);
+            if (marker) {
+                marker.classList.add('highlight');
+            }
+        }
+
+        // 滑鼠移開右側字卡時，清除地圖圓點的高亮發光
+        function clearMarkerHighlight() {
+            document.querySelectorAll('.map-room').forEach(marker => {
+                marker.classList.remove('highlight');
+            });
+        }
+        // 萬用型地圖高亮同步函數（自動判斷當前是天之眼還是水之息）
+        function syncMap(spotId) {
+            // 檢查目前天之眼是不是打開的
+            const isSkyActive = document.getElementById('info-list-sky').style.display === 'block';
+            
+            // 如果天之眼打開，就抓 info-sky-spot-X；如果是水之息，就抓原本的 info-spot-X
+            const targetId = isSkyActive ? 'info-sky-' + spotId : 'info-' + spotId;
+            
+            const infoItem = document.getElementById(targetId);
+            if(infoItem) {
+                infoItem.classList.add('active');
+                // 讓右側視窗平滑滾動到該項目的視線內
+                infoItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+        // 🌟 新增：控制右側作品清單分頁切換的 JavaScript 函數
+        function switchMapContent(zone) {
+            // 1. 移除所有按鈕的 active 狀態
+            document.querySelectorAll('.map-tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // 2. 隱藏所有的地圖形狀層
+            document.getElementById('map-shape-water').style.display = 'none';
+            document.getElementById('map-shape-sky').style.display = 'none';
+            document.getElementById('map-shape-earth').style.display = 'none';
+            document.getElementById('map-shape-space').style.display = 'none'; // 🌟 新增
+            
+            // 3. 隱藏所有的右側作品清單
+            document.getElementById('info-list-water').style.display = 'none';
+            document.getElementById('info-list-sky').style.display = 'none';
+            document.getElementById('info-list-earth').style.display = 'none';
+            document.getElementById('info-list-space').style.display = 'none'; // 🌟 新增
+
+            // 4. 根據點擊的展區，動態秀出對應的左地圖與右清單
+            if (zone === 'water') {
+                document.querySelector('.menu-option-btn-water').classList.add('active');
+                document.getElementById('map-shape-water').style.display = 'flex';
+                document.getElementById('info-list-water').style.display = 'block';
+                document.getElementById('modalZoneTag').innerText = "植物園溫室";
+                document.getElementById('modalZoneTag').style.background = "linear-gradient(135deg, #00d2ff, #0055ff)";
+            } else if (zone === 'sky') {
+                document.querySelector('.menu-option-btn-sky').classList.add('active');
+                document.getElementById('map-shape-sky').style.display = 'flex';
+                document.getElementById('info-list-sky').style.display = 'block';
+                document.getElementById('modalZoneTag').innerText = "2F 生命征服天空";
+                document.getElementById('modalZoneTag').style.background = "linear-gradient(135deg, #39ff14, #059669)";
+            } else if (zone === 'earth') {
+                document.querySelector('.menu-option-btn-earth').classList.add('active');
+                document.getElementById('map-shape-earth').style.display = 'flex';
+                document.getElementById('info-list-earth').style.display = 'block';
+                document.getElementById('modalZoneTag').innerText = "2F 芸芸眾生 ‧ 臺灣生態";
+                document.getElementById('modalZoneTag').style.background = "linear-gradient(135deg, #9d4edd, #5a189a)";
+            } else if (zone === 'space') {
+                document.querySelector('.menu-option-btn-space').classList.add('active');
+                document.getElementById('map-shape-space').style.display = 'flex';
+                document.getElementById('info-list-space').style.display = 'block';
+                document.getElementById('modalZoneTag').innerText = "B2 太空劇場";
+                document.getElementById('modalZoneTag').style.background = "linear-gradient(135deg, #ff6e00, #b45309)";
+            }
+        }
+
+        // 萬用滑鼠移入連動函數（可同時支援天之眼與水之息）
+        function syncMap(targetId) {
+            const infoItem = document.getElementById(targetId);
+            if(infoItem) {
+                infoItem.classList.add('active');
+                infoItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function clearSync() {
+            document.querySelectorAll('.map-info-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+
+        // 滑鼠移入地圖展點，高亮右側對應作品資訊
+        function syncMap(infoId) {
+            const infoItem = document.getElementById(infoId);
+            if(infoItem) {
+                infoItem.classList.add('active');
+                // 讓右側視窗平滑滾動到該項目的視線內
+                infoItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // 滑鼠移出還原
+        function clearSync() {
+            document.querySelectorAll('.map-info-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+
+        // 🚦 交通地圖分類切換互動邏輯
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 1. 切換按鈕的 active 發光樣式
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                // 2. 獲取選中的分類目標
+                const targetType = this.getAttribute('data-target');
+                
+                // 3. 篩選地圖標記顯示隱藏
+                document.querySelectorAll('.map-marker').forEach(marker => {
+                    // 如果點擊的是「全部」或者該標記符合分類，就顯示出來
+                    const markerType = marker.getAttribute('data-type');
+                    
+                    if (targetType === 'all' || marker.classList.contains('marker-center')) {
+                        marker.style.display = 'flex';
+                        marker.style.opacity = '1';
+                        marker.style.transform = 'scale(1)';
+                    } else if (markerType === targetType) {
+                        marker.style.display = 'flex';
+                        marker.style.opacity = '1';
+                        marker.style.transform = 'scale(1)';
+                    } else {
+                        // 不符合的種類，平滑縮小並隱藏
+                        marker.style.opacity = '0';
+                        marker.style.transform = 'scale(0)';
+                        setTimeout(() => {
+                            if(marker.style.opacity === '0') marker.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+            if(!modalId.includes('Detail')) {
+                document.body.style.overflow = "hidden";
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            if(!modalId.includes('Detail')) {
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        /* 專門用來打開商品二級視窗的函數 */
+        function openProductModal(subModalId) {
+            document.getElementById(subModalId).style.display = "block";
+        }
+
+        /* 專門用來關閉商品二級視窗的函數 */
+        function closeProductModal(subModalId) {
+            document.getElementById(subModalId).style.display = "none";
+        }
+
+        /* 切換票價分組顯示與隱藏的控制函數 */
+        function toggleTicketGroup(groupId) {
+            const rows = document.querySelectorAll('.' + groupId);
+            const icon = document.getElementById(groupId + '-icon');
+            rows.forEach(row => {
+                if (row.style.display === "table-row") {
+                    row.style.display = "none";
+                } else {
+                    row.style.display = "table-row";
+                }
+            });
+            if (icon) {
+                icon.textContent = icon.textContent === "▼" ? "▲" : "▼";
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                if(!event.target.classList.contains('sub-modal')) {
+                    document.body.style.overflow = "auto";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
